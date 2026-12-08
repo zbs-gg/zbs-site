@@ -110,7 +110,7 @@ export function DotStoryStage() {
       <section
         ref={trackRef}
         className="dot-story-track"
-        aria-label="ZBS GG product continuity story"
+        aria-label="ZBS GG local agent tools overview"
       >
         <div className="dot-sticky">
           <canvas ref={canvasRef} className="dot-canvas" />
@@ -135,7 +135,7 @@ export function DotStoryStage() {
               className="dot-video-wake"
               onClick={() => engineRef.current?.wakeVideo()}
             >
-              ▶ Tap to animate Elle
+              ▶ Tap to start preview
             </button>
           )}
 

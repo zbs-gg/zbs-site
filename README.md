@@ -22,7 +22,7 @@ npm run verify       # tsc --noEmit + copy/compliance checks + next build
 node --test scripts/test-sandbox-scorer.mjs
 ```
 
-- `/` — 9-scene particle dot-morphing story (`Elle Companion` -> `Pulse + Atlas` -> `ZBS Eye` -> `ZBS Researcher` -> `ZBS Index` -> `Harness Doctor` -> `Cartographer Map` -> `One Body` -> `Harness Team`) + solid Founder (`#founder`) outro
+- `/` — 9-scene particle dot-morphing story (`Local Agent Core` -> `Pulse + Atlas` -> `ZBS Eye` -> `ZBS Researcher` -> `ZBS Index` -> `Harness Doctor` -> `Cartographer` -> `Modular Stack` -> `Harness Team`) + solid Founder (`#founder`) outro
 - `/app` — **Pulse + Atlas Live Sandbox** (zero login, client-side state-aware memory scoring, Continuity Pack, Atlas open loops, bridge to `index.zbs.gg`)
 - `/pulse` — Pulse engine overview + install
 - `/eye` — ZBS Eye local visual context overview + install

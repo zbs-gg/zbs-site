@@ -13,12 +13,12 @@ export default function HomePage() {
           <div>
             <p className="outro-kicker">live product &amp; open code</p>
             <h1 className="outro-heading">
-              Test the memory engine live in your browser.
+              Try the memory engine in your browser.
             </h1>
             <p className="outro-sub">
-              Open the Pulse + Atlas Sandbox with zero signup and zero API keys.
-              Switch user state, inspect anchor-aware decay, edit memories, and
-              copy the generated continuity pack, or browse dated AI tools on ZBS Index.
+              Open the Pulse + Atlas Sandbox with no login or API keys. Switch
+              working state, test anchor-aware decay, edit memories, and copy the
+              output pack. You can also browse 23,822 dated AI entries on ZBS Index.
             </p>
             <div className="outro-cta-row">
               <Link href={SITE_META.routes.app} className="z-btn-primary">

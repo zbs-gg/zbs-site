@@ -18,11 +18,11 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
-const TITLE = "ZBS GG | Local Memory & Continuity for AI Agents";
+const TITLE = "ZBS GG | Local-First Memory and Tools for AI Agents";
 const DESCRIPTION =
-  "ZBS GG LLC builds local-first continuity software for AI agents: Pulse memory, ZBS Eye for macOS, ZBS Researcher, ZBS Index, and open retrieval benchmarks.";
+  "ZBS GG LLC builds local-first tools for AI agents: Pulse memory, ZBS Eye for macOS, ZBS Researcher, the ZBS Index catalog, and open Emo.Bench benchmarks.";
 const TWITTER_DESCRIPTION =
-  "Local-first memory, macOS capture, and agent-harness tools by ZBS GG LLC. Try the live Pulse + Atlas sandbox at zbs.gg/app.";
+  "Local-first memory, macOS capture, and agent harness tools by ZBS GG LLC. Try the live Pulse + Atlas sandbox at zbs.gg/app.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://zbs.gg"),
