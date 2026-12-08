@@ -57,7 +57,7 @@ function getBottomStatus(scene: SceneDef, p: number) {
     return { text: "live · 23,822 entities · index.zbs.gg", dot: true };
   }
   if (scene.key === "one-body") {
-    return { text: "hover a system on the left", dot: true };
+    return { text: "hover a module on the left", dot: true };
   }
   if (scene.key === "harness-team") {
     return { text: "scroll ↓ for live app & company", dot: false };
@@ -137,11 +137,11 @@ export function SceneHud({
         </div>
         <div className="eye-cloud-card bl">
           <span className="ec-label">RECORD</span>
-          <span className="ec-text">local OCR + audio · zero cloud</span>
+          <span className="ec-text">local OCR + audio · on disk</span>
         </div>
         <div className="eye-cloud-card br">
           <span className="ec-label">FACT</span>
-          <span className="ec-text">mcp evidence → bounded slice</span>
+          <span className="ec-text">mcp query → matching clip</span>
         </div>
       </div>
 
@@ -152,7 +152,7 @@ export function SceneHud({
       >
         {isBody ? (
           <div className="z-body-systems">
-            <p className="z-body-kicker">5 systems inside elle</p>
+            <p className="z-body-kicker">5 modules in one agent</p>
             {BODY_SYSTEMS.map((sys) => {
               const active = effectiveBodyIdx === sys.index;
               return (
@@ -224,11 +224,6 @@ export function SceneHud({
         onMouseEnter={() => onPhraseHover(true)}
         onMouseLeave={() => onPhraseHover(false)}
       >
-        {scene.key === "elle" && (
-          <p className="z-hero-name" aria-hidden="true">
-            Elle
-          </p>
-        )}
         <p className="z-phrase">{scene.phrase}</p>
         <div className="z-bot-status" aria-live="polite">
           {statusSlot ? (

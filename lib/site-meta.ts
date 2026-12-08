@@ -2,12 +2,12 @@ export const SITE_META = {
   brandName: "ZBS GG",
   legalName: "ZBS GG LLC",
   jurisdiction: "Delaware, USA",
-  tagline: "Local-first memory & continuity for AI agents",
+  tagline: "Local-first memory and tools for AI agents",
   copyrightYear: 2026,
   founder: {
     name: "Nikita Shilov",
     role: "Founder, ZBS GG LLC",
-    bio: "Nikita Shilov founded ZBS GG LLC in Delaware after shipping applied ML systems since 2018. He builds local-first continuity software in public at github.com/zbs-gg, including Pulse, ZBS Eye, ZBS Researcher, ZBS Index, and the open Emo.Bench evaluation suite.",
+    bio: "Nikita Shilov has shipped applied ML systems since 2018 and founded ZBS GG LLC in Delaware. He builds local-first agent tools in public at github.com/zbs-gg: Pulse, ZBS Eye, ZBS Researcher, ZBS Index, and Emo.Bench.",
     links: {
       linkedin: "https://www.linkedin.com/in/nikshilov",
       githubPersonal: "https://github.com/nikshilov",

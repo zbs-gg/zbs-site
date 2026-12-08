@@ -1,9 +1,8 @@
 import {
-  buildFallbackBodyPoints,
+  buildAbstractAgentPoints,
   buildHarnessTeamForm,
   buildOneBodyForm,
   drawTeamFlows,
-  sampleBodyFromImage,
 } from "./body-metaphor";
 import { getCharsetString } from "./config";
 import {
@@ -57,7 +56,7 @@ export class DotEngine {
   private cfg: EngineConfig;
   private geo: Record<string, GeoSpec>;
   private forms: Record<string, SampledForm> | null = null;
-  private bodyPts: BodyPoint[] = buildFallbackBodyPoints();
+  private bodyPts: BodyPoint[] = buildAbstractAgentPoints();
   private pool: Particle[];
 
   private logos = new ResearcherLogos();
@@ -127,10 +126,6 @@ export class DotEngine {
     this.sampler = new HeroVideoSampler({
       reducedMotion: this.reducedMotion,
       onStateChange: (st) => this.onSamplerState?.(st),
-      onPosterLoad: (img) => {
-        this.bodyPts = sampleBodyFromImage(img);
-        this.forms = null;
-      },
     });
 
     this.resize();

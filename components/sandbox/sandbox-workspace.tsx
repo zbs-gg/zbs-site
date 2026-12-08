@@ -409,7 +409,7 @@ export function SandboxWorkspace() {
       {corruptRaw && (
         <div className="sb-banner" role="alert">
           <span>
-            Saved browser state was unreadable and has been restored to the sample dataset. Your previous raw payload was quarantined locally.
+            Saved browser state could not be parsed. We restored the sample dataset and kept a local backup of your previous data.
           </span>
           <div className="sb-banner-actions">
             <button
@@ -614,7 +614,7 @@ export function SandboxWorkspace() {
             }}
           >
             <div className="sb-panel-title">
-              <span>External Ecosystem</span>
+              <span>More ZBS Tools</span>
             </div>
             <a
               href={SITE_META.routes.indexExternal}
@@ -845,7 +845,7 @@ export function SandboxWorkspace() {
                               className="sb-mem-body"
                               style={{ fontSize: 12, marginTop: 6 }}
                             >
-                              Anchor-aware decay keeps structural anchors at floor 0.85 even after {m.daysAgo} days, while regular episodes decay exponentially (`exp(-0.005 * days)`). State multiplier shifts weight from 0.55× to 1.35× based on `{store.activeState}`.
+                              Anchor-aware decay keeps structural anchors at floor 0.85 even after {m.daysAgo} days, while regular episodes decay exponentially (<code>exp(-0.005 * days)</code>). State multiplier shifts weight from 0.55× to 1.35× based on <code>{store.activeState}</code>.
                             </p>
                           </details>
                         </>

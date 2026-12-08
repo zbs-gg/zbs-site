@@ -39,7 +39,7 @@ export const USER_STATES: Record<
     modeTag: "mode: low-load",
     summary: "Late-evening fatigue after a long debugging stretch.",
     rankingPolicy:
-      "Boosts pacing signals and scope boundaries. Atlas suppresses risky refactors and surfaces one low-friction safe step.",
+      "Boosts pacing signals and scope boundaries. Atlas suppresses risky refactors and surfaces one small safe step.",
   },
   deadline: {
     id: "deadline",
@@ -195,7 +195,7 @@ export const SEED_MEMORIES: SandboxMemory[] = [
     stateReasons: {
       focused:
         "Decayed non-anchor (214d, salience 0.14); filtered below active decisions.",
-      drained: "Decayed noise (214d); hidden to protect cognitive bandwidth.",
+      drained: "Decayed noise (214d); hidden while you are drained.",
       deadline: "Superseded draft (214d); excluded from release triage.",
     },
   },
