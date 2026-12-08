@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -8,6 +8,11 @@ const gitignore = readFileSync(join(root, ".gitignore"), "utf8");
 const page = readFileSync(join(root, "app/preview/page.tsx"), "utf8");
 const landing = readFileSync(join(root, "app/page.tsx"), "utf8");
 const bench = readFileSync(join(root, "app/bench/page.tsx"), "utf8");
+const appPage = readFileSync(join(root, "app/app/page.tsx"), "utf8");
+const sandboxSeed = readFileSync(join(root, "lib/sandbox/seed.ts"), "utf8");
+const sandboxWorkspace = readFileSync(join(root, "components/sandbox/sandbox-workspace.tsx"), "utf8");
+const siteMeta = readFileSync(join(root, "lib/site-meta.ts"), "utf8");
+const siteFooter = readFileSync(join(root, "components/site/site-footer.tsx"), "utf8");
 const asciiBg = readFileSync(join(root, "components/ascii-bg.tsx"), "utf8");
 
 function appearsBefore(earlier, later) {
@@ -57,28 +62,29 @@ for (const forbidden of [
   assert.doesNotMatch(page, forbidden, `forbidden claim ${forbidden}`);
 }
 
-// Landing page: no feature claims without a backing surface, no forbidden claims.
-for (const forbidden of [
-  /hosted Elle/i,
-  /Claude never forgets/i,
-  /production ready/i,
-  /Pulse Cloud ready/i,
-  /ChatGPT Store ready/i,
-  /Lite Pulse/i,
+// Landing & /app: no feature claims without a backing surface, no forbidden claims.
+for (const [label, src] of [
+  ["landing", landing],
+  ["app", appPage],
+  ["sandboxWorkspace", sandboxWorkspace],
 ]) {
-  assert.doesNotMatch(landing, forbidden, `forbidden landing claim ${forbidden}`);
+  for (const forbidden of [
+    /hosted Elle/i,
+    /Claude never forgets/i,
+    /production ready/i,
+    /Pulse Cloud ready/i,
+    /ChatGPT Store ready/i,
+    /Lite Pulse/i,
+  ]) {
+    assert.doesNotMatch(src, forbidden, `forbidden ${label} claim ${forbidden}`);
+  }
 }
-assert.match(landing, /simulated memory corpus/, "MemoryTimeline must be labeled simulated");
+
+assert.match(sandboxSeed, /SIMULATED DEMO CORPUS/, "sandbox seed must label simulated demo corpus");
 assert.doesNotMatch(gitignore, /public\/hero-bg-\*\.mp4/, "background videos must be committed public assets");
 assert.doesNotMatch(asciiBg, /localHosts|preferFallback/, "background video must be the primary public background, fallback only handles load errors");
-assert.doesNotMatch(
-  landing,
-  /<span className="proj-name"><ScrambleText text="Emo\.Bench" \/><\/span>[\s\S]*<a href="https:\/\/github\.com\/zbs-gg\/emo-bench"/,
-  "landing must not nest the Emo.Bench GitHub link inside the /bench link",
-);
 
 for (const [name, source] of [
-  ["landing", landing],
   ["preview", page],
   ["bench", bench],
 ]) {
@@ -97,7 +103,46 @@ for (const required of [
   "23.7%",
   "no significant difference",
 ]) {
-  assert.match(landing, new RegExp(required.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), `missing landing FFB result ${required}`);
+  assert.match(bench, new RegExp(required.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), `missing /bench FFB result ${required}`);
 }
 
-console.log("preview copy checks passed");
+// Compliance & media gates
+assert.match(siteMeta, /ZBS GG LLC/, "siteMeta must specify ZBS GG LLC");
+assert.match(siteMeta, /Nikita Shilov/, "siteMeta must specify founder Nikita Shilov");
+assert.match(siteMeta, /linkedin\.com\/in\/nikshilov/, "siteMeta must include LinkedIn URL");
+assert.match(siteFooter, /SITE_META\.legalName/, "footer must render legalName");
+
+function walkFiles(dir) {
+  const out = [];
+  for (const entry of readdirSync(dir)) {
+    const full = join(dir, entry);
+    const st = statSync(full);
+    if (st.isDirectory()) out.push(...walkFiles(full));
+    else if (/\.(ts|tsx|js|mjs|css|html)$/.test(entry)) out.push(full);
+  }
+  return out;
+}
+
+for (const folder of ["app", "components", "lib"]) {
+  for (const f of walkFiles(join(root, folder))) {
+    const txt = readFileSync(f, "utf8");
+    assert.doesNotMatch(txt, /\bconsulting\b/i, `Forbidden word "Consulting" found in ${f}`);
+    assert.doesNotMatch(txt, /zaebis|заебись/i, `Forbidden profanity found in ${f}`);
+    assert.doesNotMatch(txt, /data:video\/mp4;base64/i, `Forbidden inline base64 video found in ${f}`);
+  }
+}
+
+const labHtml = readFileSync(join(root, "public/lab.html"), "utf8");
+assert.doesNotMatch(labHtml, /\bconsulting\b/i, 'Forbidden word "Consulting" found in public/lab.html');
+
+assert.ok(existsSync(join(root, "public/media/elle-hero.mp4")), "missing public/media/elle-hero.mp4");
+assert.ok(existsSync(join(root, "public/media/elle-hero-poster.webp")), "missing public/media/elle-hero-poster.webp");
+
+for (const logo of [
+  "youtube", "reddit", "x", "telegram", "instagram", "tiktok",
+  "meta", "github", "stackoverflow", "google", "threads", "internet",
+]) {
+  assert.ok(existsSync(join(root, "public/logos", `${logo}.svg`)), `missing public/logos/${logo}.svg`);
+}
+
+console.log("preview copy and compliance checks passed");
