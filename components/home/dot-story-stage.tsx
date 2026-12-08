@@ -101,7 +101,8 @@ export function DotStoryStage() {
     <>
       <SiteHeader
         variant="overlay"
-        sceneIdx={inOutro ? "09" : activeScene.id}
+        sceneIdx={inOutro ? "COMPANY" : activeScene.id}
+        sceneTotal={String(SCENES.length).padStart(2, "0")}
         sceneLabel={inOutro ? "Live App & Company" : activeScene.label}
         showScrollHint={!inOutro && p < 0.2}
       />

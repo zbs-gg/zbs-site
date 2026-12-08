@@ -7,7 +7,7 @@ Next.js 15 + React 19 site and interactive web product surface for **ZBS GG LLC*
 ## Stack
 
 - **Next.js 15** App Router (TS, React 19)
-- Custom **2D Canvas dot-morphing particle engine** (`lib/dot-engine/*`) sampling H.264 video (`public/media/elle-hero.mp4`) and crisp vector shapes across 8 scroll scenes + Safe-Zone HUD
+- Custom **2D Canvas dot-morphing particle engine** (`lib/dot-engine/*`) sampling H.264 video (`public/media/elle-hero.mp4`) and crisp vector shapes across 9 scroll scenes + Safe-Zone HUD
 - Client-side **Pulse + Atlas Live Sandbox** (`lib/sandbox/*`) at `/app` with deterministic scoring and `localStorage` persistence
 - Vanilla CSS (`app/globals.css`, `Fragment_Mono` + `Instrument_Serif`, no Tailwind)
 
@@ -22,7 +22,7 @@ npm run verify       # tsc --noEmit + copy/compliance checks + next build
 node --test scripts/test-sandbox-scorer.mjs
 ```
 
-- `/` — 8-scene particle dot-morphing story (`Elle Companion` -> `Pulse + Atlas` -> `ZBS Eye` -> `Researcher + Index` -> `Harness Doctor` -> `Cartographer Map` -> `One Body` -> `Harness Team`) + solid Founder (`#founder`) outro
+- `/` — 9-scene particle dot-morphing story (`Elle Companion` -> `Pulse + Atlas` -> `ZBS Eye` -> `ZBS Researcher` -> `ZBS Index` -> `Harness Doctor` -> `Cartographer Map` -> `One Body` -> `Harness Team`) + solid Founder (`#founder`) outro
 - `/app` — **Pulse + Atlas Live Sandbox** (zero login, client-side state-aware memory scoring, Continuity Pack, Atlas open loops, bridge to `index.zbs.gg`)
 - `/pulse` — Pulse engine overview + install
 - `/eye` — ZBS Eye local visual context overview + install

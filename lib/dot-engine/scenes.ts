@@ -52,22 +52,35 @@ export const SCENES: readonly SceneDef[] = [
   {
     id: "04",
     key: "researcher",
-    label: "Researcher + Index",
+    label: "ZBS Researcher",
     specs: [
-      "23 source connectors",
-      "Playbook + JSON dossier",
-      "Dated tool registry",
+      "Claude Code + Codex skill",
+      "RU + EN primary threads",
+      "playbook.html + JSON",
     ],
-    title: "Source-tracked AI research.",
-    body: "ZBS Researcher pulls primary evidence across 23 connectors into cited playbooks and JSON dossiers. ZBS Index tracks live MCP servers and harnesses with observation dates.",
-    phrase: "Every claim carries a dated source.",
-    ctaLabel: "Browse ZBS Index ↗",
-    ctaHref: SITE_META.routes.indexExternal,
-    secondaryCtaLabel: "View Researcher ↗",
-    secondaryCtaHref: SITE_META.routes.researcherRepo,
+    title: "Goal-driven deep research.",
+    body: "ZBS Researcher connects only the needed sources, reads real threads and video transcripts, tracks contradictions, and builds an offline playbook.html plus auditable agent-context.json.",
+    phrase: "Primary evidence and explicit access gaps.",
+    ctaLabel: "View ZBS Researcher ↗",
+    ctaHref: SITE_META.routes.researcherRepo,
   },
   {
     id: "05",
+    key: "zbs-index",
+    label: "ZBS Index",
+    specs: [
+      "23,822 catalog entities",
+      "5,660 MCP servers · 110k tools",
+      "Source + date per field",
+    ],
+    title: "Dated AI tool registry.",
+    body: "A catalog of applied AI where every field names its source, observation date, and what it measures. Signals never merge into popularity scores, and dead registry links stay visible.",
+    phrase: "A fact cannot exist without a source.",
+    ctaLabel: "Browse ZBS Index ↗",
+    ctaHref: SITE_META.routes.indexExternal,
+  },
+  {
+    id: "06",
     key: "harness-doctor",
     label: "Harness Doctor",
     specs: [
@@ -82,7 +95,7 @@ export const SCENES: readonly SceneDef[] = [
     ctaHref: `${SITE_META.routes.preview}#agent`,
   },
   {
-    id: "06",
+    id: "07",
     key: "cartographer",
     label: "Cartographer Map",
     specs: [
@@ -97,7 +110,7 @@ export const SCENES: readonly SceneDef[] = [
     ctaHref: SITE_META.routes.cartographer,
   },
   {
-    id: "07",
+    id: "08",
     key: "one-body",
     label: "One Body",
     specs: [
@@ -112,7 +125,7 @@ export const SCENES: readonly SceneDef[] = [
     ctaHref: SITE_META.routes.bench,
   },
   {
-    id: "08",
+    id: "09",
     key: "harness-team",
     label: "Harness Team",
     specs: [

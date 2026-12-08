@@ -1,6 +1,6 @@
 # zbs-site — agent rules
 
-Сайт zbs.gg — публичный дом **ZBS GG LLC** (Delaware, USA) и продуктов Pulse / Atlas / ZBS Eye / Researcher / ZBS Index / Cartographer / Emo.Bench. Next.js 15 + React 19: 8-сценный движок точечной анимации на `/` и открытая клиентская песочница Pulse + Atlas на `/app`. Плюс `/preview` — публичная install-страница Pulse MCP (дистрибуция).
+Сайт zbs.gg — публичный дом **ZBS GG LLC** (Delaware, USA) и продуктов Pulse / Atlas / ZBS Eye / ZBS Researcher / ZBS Index / Cartographer / Emo.Bench. Next.js 15 + React 19: 9-сценный движок точечной анимации на `/` и открытая клиентская песочница Pulse + Atlas на `/app`. Плюс `/preview` — публичная install-страница Pulse MCP (дистрибуция).
 
 ## Verify
 
@@ -18,7 +18,7 @@ npm run verify
 ## Layout
 
 ```text
-app/         — App Router: page.tsx (8-сценная главная + #founder), app/ (/app sandbox), pulse/, eye/, cartographer/, preview/, bench/, dev/
+app/         — App Router: page.tsx (9-сценная главная + #founder), app/ (/app sandbox), pulse/, eye/, cartographer/, preview/, bench/, dev/
 components/  — home/ (dot-story-stage + HUD + lazy dev panel), sandbox/, site/ (SiteHeader/SiteFooter), pulse/, eye/
 lib/         — dot-engine/ (физика точек + video sampler), sandbox/ (Pulse+Atlas scorer + storage), site-meta.ts
 scripts/     — check-preview-copy.mjs + test-sandbox-scorer.mjs

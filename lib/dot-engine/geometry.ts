@@ -360,7 +360,50 @@ export function buildAllGeo(cfg: EngineConfig): Record<string, GeoSpec> {
     G["researcher"] = { id: "researcher", s, d: [] };
   }
 
-  // 05 harness-doctor (stethoscope core)
+  // 05 zbs-index — dated deterministic catalog ledger (source -> fact -> stamp, keeping dead rows visible)
+  {
+    const s: GeoStroke[] = [];
+    const d: GeoDot[] = [];
+    const brackets: Array<[number, number, number, number]> = [
+      [135, 145, 1, 1],
+      [865, 145, -1, 1],
+      [135, 855, 1, -1],
+      [865, 855, -1, -1],
+    ];
+    for (const [cx, cy, sx, sy] of brackets) {
+      s.push(S([[cx, cy], [cx + sx * 42, cy]], 1));
+      s.push(S([[cx, cy], [cx, cy + sy * 42]], 1));
+    }
+
+    s.push(S([[175, 232], [825, 232]], 1));
+    s.push(S([[175, 768], [825, 768]], 1));
+    s.push(S([[308, 232], [308, 768]], 1));
+    d.push([228, 192, 9], [520, 192, 9], [762, 192, 9]);
+
+    const rowYs = [302, 396, 490, 584, 678];
+    rowYs.forEach((y, rowIdx) => {
+      if (rowIdx === 3) {
+        // Muted deleted/archived MCP Registry entry kept visible
+        s.push(S(dia(228, y, 18), 1, true, "idx_dead", rowIdx));
+        s.push(S([[256, y], [292, y]], 1));
+        s.push(S([[362, y], [475, y]], 1));
+        s.push(S([[525, y], [618, y]], 1));
+        s.push(S(sqr(762, y, 30), 1, true));
+      } else {
+        s.push(S(circ(228, y, 20), 0, false, "idx_src", rowIdx, 228, y));
+        s.push(S([[256, y], [344, y]], 0, false, "idx_link", rowIdx));
+        s.push(S([[362, y], [688, y]], 0, false, "idx_row", rowIdx));
+        s.push(S(sqr(762, y, 30), 0, true, "idx_stamp", rowIdx, 762, y));
+        d.push([762, y, 7, "idx_dot", rowIdx]);
+      }
+    });
+
+    s.push(S(dia(500, 822, 24), 0, true, "idx_hash", 0, 500, 822));
+    d.push([500, 822, 8, "idx_hash", 0]);
+    G["zbs-index"] = { id: "zbs-index", s, d };
+  }
+
+  // 06 harness-doctor (stethoscope core)
   {
     const s: GeoStroke[] = [];
     const d: GeoDot[] = [];
@@ -664,6 +707,32 @@ export function animatePoint(
       A.dy = d.ny * m * 4 * p2;
     } else if (g === "twk") {
       A.da = m * 0.4 * Math.sin(T * 1.8 + d.gi * 2.3);
+    }
+  } else if (id === "zbs-index") {
+    if (g === "idx_link") {
+      const hd = frac(T * 0.36 + d.gi * 0.19);
+      let e = d.u - hd;
+      if (e < 0) e += 1;
+      if (e < 0.14) {
+        const k = 1 - e / 0.14;
+        A.da = m * 0.85 * k;
+        A.ds = 1 + m * 0.9 * k;
+      }
+    } else if (g === "idx_row") {
+      const hd = frac(T * 0.28 + d.gi * 0.21);
+      let e = d.u - hd;
+      if (e < 0) e += 1;
+      if (e < 0.14) {
+        const k = 1 - e / 0.14;
+        A.da = m * 0.55 * k;
+        A.ds = 1 + m * 0.45 * k;
+      }
+    } else if (g === "idx_dot" || g === "idx_hash") {
+      const p2 = 0.5 + 0.5 * Math.sin(T * 2.2 + d.gi * 1.1);
+      A.ds = 1 + m * 0.35 * p2;
+      A.da = m * 0.3 * p2;
+    } else if (g === "idx_src") {
+      A.da = m * 0.25 * Math.sin(T * 1.7 + d.gi * 1.3);
     }
   } else if (id === "harness-doctor") {
     if (g === "tube") {

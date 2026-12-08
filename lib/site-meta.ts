@@ -7,7 +7,7 @@ export const SITE_META = {
   founder: {
     name: "Nikita Shilov",
     role: "Founder, ZBS GG LLC",
-    bio: "Nikita Shilov founded ZBS GG LLC in Delaware after shipping applied ML systems since 2018. He builds local-first continuity software in public at github.com/zbs-gg, including Pulse, ZBS Eye, ZBS Researcher, and the open Emo.Bench evaluation suite.",
+    bio: "Nikita Shilov founded ZBS GG LLC in Delaware after shipping applied ML systems since 2018. He builds local-first continuity software in public at github.com/zbs-gg, including Pulse, ZBS Eye, ZBS Researcher, ZBS Index, and the open Emo.Bench evaluation suite.",
     links: {
       linkedin: "https://www.linkedin.com/in/nikshilov",
       githubPersonal: "https://github.com/nikshilov",

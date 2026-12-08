@@ -349,8 +349,9 @@ export class DotEngine {
     const FA = kA === "elle" ? this.sampler.form || fallbackEye : forms[kA];
     const FB = kB === "elle" ? this.sampler.form || fallbackEye : forms[kB];
 
-    // Researcher logo readiness (always active cleanly on scene 04 or when settled)
-    const resActive = (si === 3 && e < 0.55) || (si === 2 && e > 0.62);
+    // Researcher logo readiness (always active cleanly on researcher scene or when settled)
+    const resActive =
+      (kA === "researcher" && e < 0.55) || (kB === "researcher" && e > 0.62);
     const resTarget = resActive ? 1 : 0;
     this.resZ += (resTarget - this.resZ) * Math.min(1, dt * 6);
     if (!resActive && this.resZ < 0.003) this.resZ = 0;
@@ -359,14 +360,16 @@ export class DotEngine {
         this.stage,
         this.cfg,
         resActive,
-        this.phraseHovered && si === 3 ? 1 : this.resZ,
+        this.phraseHovered && kA === "researcher" ? 1 : this.resZ,
         this.mouseX,
         this.mouseY,
       );
     }
 
-    // Harness Doctor cycle state on scene 05
-    const hdActive = (si === 4 && e < 0.55) || (si === 3 && e > 0.62);
+    // Harness Doctor cycle state on harness-doctor scene
+    const hdActive =
+      (kA === "harness-doctor" && e < 0.55) ||
+      (kB === "harness-doctor" && e > 0.62);
     const hdTarget = hdActive ? 1 : 0;
     this.hdZ += (hdTarget - this.hdZ) * Math.min(1, dt * 6);
     if (!hdActive && this.hdZ < 0.003) this.hdZ = 0;
@@ -421,7 +424,7 @@ export class DotEngine {
     o.textBaseline = "middle";
 
     const ledMode =
-      si === 0 &&
+      kA === "elle" &&
       t < 0.12 &&
       !this.reducedMotion &&
       this.sampler.form != null &&
@@ -530,7 +533,7 @@ export class DotEngine {
       }
 
       const animId = e < 0.04 ? kA : e > 0.96 ? kB : "";
-      const isZoomPhase = si === 6; // 07 One Body -> 08 Harness Team pure zoom-out (no scatter)
+      const isZoomPhase = kA === "one-body" && kB === "harness-team"; // One Body -> Harness Team pure zoom-out (no scatter)
       const bodyFocus =
         this.selectedBodySys >= 0 ? this.selectedBodySys : this.hoveredBodySys;
       const A = { dx: 0, dy: 0, da: 0, ds: 1 };
@@ -785,11 +788,11 @@ export class DotEngine {
       );
     }
 
-    // Scene 07 -> 08 Shared team flow arcs
-    if (si === 6 && e > 0.25) {
+    // One Body -> Harness Team shared flow arcs
+    if (kA === "one-body" && kB === "harness-team" && e > 0.25) {
       const flowVis = Math.min(1, (e - 0.25) / 0.65);
       drawTeamFlows(mm, this.dpr, this.stage, this.T, flowVis, this.reducedMotion);
-    } else if (si === 7) {
+    } else if (kA === "harness-team") {
       drawTeamFlows(mm, this.dpr, this.stage, this.T, 1, this.reducedMotion);
     }
 

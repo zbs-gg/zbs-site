@@ -9,6 +9,7 @@ export type HeaderVariant = "overlay" | "flow" | "workspace";
 interface SiteHeaderProps {
   variant?: HeaderVariant;
   sceneIdx?: string;
+  sceneTotal?: string;
   sceneLabel?: string;
   showScrollHint?: boolean;
 }
@@ -16,6 +17,7 @@ interface SiteHeaderProps {
 export function SiteHeader({
   variant = "flow",
   sceneIdx,
+  sceneTotal = "09",
   sceneLabel,
   showScrollHint = false,
 }: SiteHeaderProps) {
@@ -94,7 +96,7 @@ export function SiteHeader({
         {variant === "overlay" && sceneIdx && sceneLabel ? (
           <div className="zbs-scene-pill" aria-live="polite">
             <span className="zbs-scene-idx">
-              {sceneIdx === "09" ? "COMPANY" : `${sceneIdx} / 08`}
+              {sceneIdx === "COMPANY" ? "COMPANY" : `${sceneIdx} / ${sceneTotal}`}
             </span>
             <span className="zbs-scene-name">{sceneLabel}</span>
           </div>
@@ -139,6 +141,16 @@ export function SiteHeader({
                 <span className="zbs-menu-sub">falsifiable work map</span>
               </Link>
               <a
+                href={SITE_META.routes.researcherRepo}
+                target="_blank"
+                rel="noopener noreferrer"
+                role="menuitem"
+                onClick={() => setProductsOpen(false)}
+              >
+                <span>ZBS Researcher ↗</span>
+                <span className="zbs-menu-sub">goal-driven deep research</span>
+              </a>
+              <a
                 href={SITE_META.routes.indexExternal}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -146,7 +158,7 @@ export function SiteHeader({
                 onClick={() => setProductsOpen(false)}
               >
                 <span>ZBS Index ↗</span>
-                <span className="zbs-menu-sub">dated AI tool registry</span>
+                <span className="zbs-menu-sub">dated AI tool catalog</span>
               </a>
             </div>
           )}
