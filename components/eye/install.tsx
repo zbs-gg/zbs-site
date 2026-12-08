@@ -94,6 +94,7 @@ export function EyeInstall() {
                 text={agentPrompt}
                 label="copy install prompt"
                 doneLabel="prompt copied"
+                posthogEvent="eye_install_prompt_copied"
               />
               <span className="cmd-note">read the source first · nothing is hidden</span>
             </div>
