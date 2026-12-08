@@ -1,6 +1,7 @@
 import ClientBg from "@/components/client-bg";
 import { ScrambleText } from "@/components/scramble-text";
-import { Brand } from "@/components/brand";
+import { SiteHeader } from "@/components/site/site-header";
+import { SiteFooter } from "@/components/site/site-footer";
 import { Crumbs } from "@/components/crumbs";
 import { CopyButton } from "@/components/copy-button";
 import { MemoryTimeline } from "@/components/memory-timeline";
@@ -25,7 +26,7 @@ export default function PulsePage() {
   return (
     <>
       <ClientBg
-        src="/elle-1.mp4"
+        src="/hero-bg-1.mp4"
         fallbackSrc="/pulse-demo.mp4"
         cellSize={8}
         mouseGlowEnabled
@@ -36,33 +37,9 @@ export default function PulsePage() {
         vignetteIntensity={0.7}
       />
 
+      <SiteHeader variant="flow" />
+
       <main className="page">
-        <header className="topbar">
-          <Brand />
-          <nav className="ascii-nav" aria-label="primary">
-            <Link href="/">
-              <ScrambleText text="home" />
-            </Link>
-            <a href="#qualities">
-              <ScrambleText text="two qualities" />
-            </a>
-            <a href="#problem">
-              <ScrambleText text="problem" />
-            </a>
-            <a href="#how">
-              <ScrambleText text="how it works" />
-            </a>
-            <a href="#compare">
-              <ScrambleText text="compare" />
-            </a>
-            <a href="#install">
-              <ScrambleText text="install" />
-            </a>
-            <a href={repoUrl} target="_blank" rel="noopener">
-              <ScrambleText text="source" />
-            </a>
-          </nav>
-        </header>
 
         <Crumbs
           trail={[
@@ -96,7 +73,10 @@ export default function PulsePage() {
 
           <p className="status-line">
             <span className="live">● live on npm</span> · developer preview ·
-            local-first · backend LLM off by default
+            local-first · backend LLM off by default ·{" "}
+            <Link href="/app" className="zbs-inline-accent">
+              Try Live Sandbox (/app) →
+            </Link>
           </p>
         </section>
 
@@ -170,36 +150,7 @@ export default function PulsePage() {
           <InstallButtons />
         </section>
 
-        <footer className="contact" id="contact">
-          <div className="col">
-            <p className="col-title">contact</p>
-            <p>
-              <a href="mailto:team@zbs.gg">team@zbs.gg</a>
-            </p>
-          </div>
-          <div className="col">
-            <p className="col-title">source</p>
-            <p>
-              <a href={repoUrl} target="_blank" rel="noopener">
-                github.com/zbs-gg/pulse
-              </a>
-            </p>
-            <p>local-first, auditable.</p>
-          </div>
-          <div className="col">
-            <p className="col-title">bench</p>
-            <p>
-              <Link href="/bench">zbs.gg/bench</Link>
-            </p>
-            <p>numbers + full methodology.</p>
-          </div>
-          <div className="col">
-            <p className="col-title">entity</p>
-            <p>ZBS GG Consulting</p>
-            <p>Delaware LLC</p>
-            <p>Phuket, Thailand</p>
-          </div>
-        </footer>
+        <SiteFooter />
       </main>
 
       <StickyInstallBar hideWhenInstallVisible />

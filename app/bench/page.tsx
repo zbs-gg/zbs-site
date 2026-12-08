@@ -1,6 +1,7 @@
 import ClientBg from "@/components/client-bg";
 import { ScrambleText } from "@/components/scramble-text";
-import { Brand } from "@/components/brand";
+import { SiteHeader } from "@/components/site/site-header";
+import { SiteFooter } from "@/components/site/site-footer";
 import { Crumbs } from "@/components/crumbs";
 import Link from "next/link";
 
@@ -106,24 +107,9 @@ export default function BenchPage() {
         vignetteIntensity={0.7}
       />
 
+      <SiteHeader variant="flow" />
+
       <main className="page">
-        <header className="topbar">
-          <Brand />
-          <nav className="ascii-nav" aria-label="primary">
-            <Link href="/">
-              <ScrambleText text="home" />
-            </Link>
-            <a href="https://github.com/zbs-gg/emo-bench" target="_blank" rel="noopener">
-              <ScrambleText text="source" />
-            </a>
-            <a href="https://github.com/zbs-gg/pulse-paper" target="_blank" rel="noopener">
-              <ScrambleText text="paper" />
-            </a>
-            <a href="mailto:team@zbs.gg">
-              <ScrambleText text="contact" />
-            </a>
-          </nav>
-        </header>
 
         <Crumbs
           trail={[
@@ -140,7 +126,10 @@ export default function BenchPage() {
             <span className="dim">
               recall@3 · n=100 probe suite · 60 events · cosine leads overall
               (0.420 vs 0.416) · Pulse v3 leads the stateful axis (0.419 vs
-              cosine_state 0.314) · we say both plainly
+              cosine_state 0.314) · we say both plainly ·{" "}
+              <Link href="/app" className="zbs-inline-accent">
+                Test stateful ranking in /app →
+              </Link>
             </span>
           </p>
         </section>
@@ -219,8 +208,20 @@ export default function BenchPage() {
               <span className="ev-key">Snapshot</span>
               <span className="ev-val">primary n=100 run 2026-05-16 (frozen JSON canonical) · adapter snapshot 2026-05-11 · graphiti-core 0.29.0 · mem0 2.0.0 · langmem 0.0.30 · llama-index 0.13 · openai-python 2.32.0 · live-endpoint drift check 2026-06-02 preserved central stateful values (0.419 / 0.314).</span>
             </li>
+            <li>
+              <span className="ev-key">Pulse Factual Bench</span>
+              <span className="ev-val">
+                latest real-extraction run, 2026-06-25: 38 gold probes over 8 host-extracted docs. primary metric is judged answer accuracy
+                from the same extracted event texts: Pulse 21.1% vs real Mem0
+                23.7%, bootstrap delta -2.6pp (CI -7.9..0.0), no significant difference. abstention stayed close (7/8 vs 8/8). verbatim
+                recall@k is diagnostic only because extraction paraphrases the
+                source text.
+              </span>
+            </li>
           </ul>
         </section>
+
+        <SiteFooter />
       </main>
     </>
   );

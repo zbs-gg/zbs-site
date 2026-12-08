@@ -1,6 +1,7 @@
 import ClientBg from "@/components/client-bg";
 import { ScrambleText } from "@/components/scramble-text";
-import { Brand } from "@/components/brand";
+import { SiteHeader } from "@/components/site/site-header";
+import { SiteFooter } from "@/components/site/site-footer";
 import { Crumbs } from "@/components/crumbs";
 import { CopyButton } from "@/components/copy-button";
 import Link from "next/link";
@@ -102,35 +103,14 @@ export default function PreviewPage() {
         vignetteIntensity={0.7}
       />
 
+      <SiteHeader variant="flow" />
+
       <main className="page">
-        <header className="topbar">
-          <Brand />
-          <nav className="ascii-nav" aria-label="primary">
-            <Link href="/">
-              <ScrambleText text="home" />
-            </Link>
-            <a href="#agent">
-              <ScrambleText text="agent install" />
-            </a>
-            <a href="#harnesses">
-              <ScrambleText text="harnesses" />
-            </a>
-            <a href="#demo">
-              <ScrambleText text="demo" />
-            </a>
-            <a href="#limits">
-              <ScrambleText text="wipe" />
-            </a>
-            <a href={repoUrl} target="_blank" rel="noopener">
-              <ScrambleText text="source" />
-            </a>
-          </nav>
-        </header>
 
         <Crumbs
           trail={[
             { label: "zbs.gg", href: "/" },
-            { label: "pulse" },
+            { label: "pulse", href: "/pulse" },
             { label: "install preview" },
           ]}
         />
@@ -161,7 +141,10 @@ export default function PreviewPage() {
               <p className="status-line">
                 <span className="live">● live on npm</span> · v0.6.4 developer
                 preview · doctor-gated demo, no fake results · backend LLM off
-                by default · raw capture off by default
+                by default · raw capture off by default ·{" "}
+                <Link href="/app" className="zbs-inline-accent">
+                  Try in browser first (/app) →
+                </Link>
               </p>
             </div>
 
@@ -356,6 +339,8 @@ export default function PreviewPage() {
           </div>
           <p className="quiet-line">pulse memory wiped. quiet again.</p>
         </section>
+
+        <SiteFooter />
       </main>
     </>
   );
