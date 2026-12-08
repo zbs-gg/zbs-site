@@ -1,5 +1,6 @@
 "use client";
 
+import posthog from "posthog-js";
 import { CopyButton } from "@/components/copy-button";
 
 type ShareProps = {
@@ -31,6 +32,7 @@ export function Share({ text, url, label }: ShareProps) {
         target="_blank"
         rel="noopener"
         href={intentUrl}
+        onClick={() => posthog.capture("eye_shared_on_x", { url })}
       >
         share on X
       </a>

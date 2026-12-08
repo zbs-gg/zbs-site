@@ -35,6 +35,7 @@
  */
 
 import { useEffect, useState } from "react";
+import posthog from "posthog-js";
 import { CopyButton } from "@/components/copy-button";
 
 // ── Verbatim, pre-encoded strings from the INSTALL SPEC (do not re-encode) ──
@@ -69,7 +70,7 @@ export function InstallButtons() {
       <div className="cmd-block" aria-label="Pulse full engine — Claude Code">
         <span className="cmd-label">full engine — Claude Code</span>
         <div className="cmd-row" style={{ marginBottom: "0.7rem" }}>
-          <a className="btn-ascii" href={CLAUDE_HREF}>
+          <a className="btn-ascii" href={CLAUDE_HREF} onClick={() => posthog.capture("install_deep_link_clicked", { harness: "claude_code", source: "install_buttons" })}>
             Open in Claude Code
           </a>
           <span className="cmd-note" style={{ flex: "0 1 auto" }}>
@@ -78,7 +79,7 @@ export function InstallButtons() {
         </div>
         <div className="cmd-row">
           <code>{PRIMARY_CMD}</code>
-          <CopyButton text={PRIMARY_CMD} label="copy command" />
+          <CopyButton text={PRIMARY_CMD} label="copy command" posthogEvent="install_command_copied" posthogProps={{ harness: "claude_code", source: "install_buttons" }} />
         </div>
         <div className="cmd-row" style={{ marginTop: "0.5rem" }}>
           <span className="cmd-note">
@@ -119,13 +120,13 @@ export function InstallButtons() {
             <h3>Add to Cursor</h3>
             <div className="cmd-block" aria-label="Add Pulse Safe Mode to Cursor">
               <div className="cmd-row" style={{ marginBottom: "0.7rem" }}>
-                <a className="btn-ascii" href={CURSOR_HREF}>
+                <a className="btn-ascii" href={CURSOR_HREF} onClick={() => posthog.capture("install_deep_link_clicked", { harness: "cursor", source: "install_buttons" })}>
                   Add to Cursor
                 </a>
               </div>
               <div className="cmd-row">
                 <code>{RAW_MCP_CMD}</code>
-                <CopyButton text={RAW_MCP_CMD} label="copy command" />
+                <CopyButton text={RAW_MCP_CMD} label="copy command" posthogEvent="install_command_copied" posthogProps={{ harness: "cursor", source: "install_buttons" }} />
               </div>
               <div className="cmd-row" style={{ marginTop: "0.5rem" }}>
                 <span className="cmd-note">
@@ -141,13 +142,13 @@ export function InstallButtons() {
             <h3>Install in VS Code</h3>
             <div className="cmd-block" aria-label="Install Pulse Safe Mode in VS Code">
               <div className="cmd-row" style={{ marginBottom: "0.7rem" }}>
-                <a className="btn-ascii" href={VSCODE_HREF}>
+                <a className="btn-ascii" href={VSCODE_HREF} onClick={() => posthog.capture("install_deep_link_clicked", { harness: "vscode", source: "install_buttons" })}>
                   Install in VS Code
                 </a>
               </div>
               <div className="cmd-row">
                 <code>{RAW_MCP_CMD}</code>
-                <CopyButton text={RAW_MCP_CMD} label="copy server command" />
+                <CopyButton text={RAW_MCP_CMD} label="copy server command" posthogEvent="install_command_copied" posthogProps={{ harness: "vscode", source: "install_buttons" }} />
               </div>
               <div className="cmd-row" style={{ marginTop: "0.5rem" }}>
                 <span className="cmd-note">
@@ -164,7 +165,7 @@ export function InstallButtons() {
               <span className="cmd-label">Codex</span>
               <div className="cmd-row">
                 <code>{CODEX_CMD}</code>
-                <CopyButton text={CODEX_CMD} label="copy for Codex" />
+                <CopyButton text={CODEX_CMD} label="copy for Codex" posthogEvent="install_command_copied" posthogProps={{ harness: "codex", source: "install_buttons" }} />
               </div>
               <div className="cmd-row" style={{ marginTop: "0.5rem" }}>
                 <span className="cmd-note">no deep link — copy and run</span>
@@ -253,11 +254,11 @@ export function StickyInstallBar({
           pulse · local preview
         </span>
 
-        <a className="btn-ascii" href={CLAUDE_HREF} style={{ fontSize: "0.8rem" }}>
+        <a className="btn-ascii" href={CLAUDE_HREF} style={{ fontSize: "0.8rem" }} onClick={() => posthog.capture("install_deep_link_clicked", { harness: "claude_code", source: "sticky_bar" })}>
           Open in Claude Code
         </a>
 
-        <CopyButton text={PRIMARY_CMD} label="copy command" />
+        <CopyButton text={PRIMARY_CMD} label="copy command" posthogEvent="install_command_copied" posthogProps={{ harness: "claude_code", source: "sticky_bar" }} />
 
         <a
           href="#install"

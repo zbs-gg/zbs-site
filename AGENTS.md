@@ -1,8 +1,6 @@
 # zbs-site — agent rules
 
-Лендинг zbs.gg — корпоративное лицо ZBS GG Consulting и семьи Garden (Pulse,
-Heart, bench). Next.js 15 + React 19 + Three.js: ASCII-шейдер поверх видео
-Элли. Плюс `/preview` — публичная install-страница Pulse (дистрибуция).
+Сайт zbs.gg — публичный дом **ZBS GG LLC** (Delaware, USA) и продуктов Pulse / Atlas / ZBS Eye / Researcher / ZBS Index / Cartographer / Emo.Bench. Next.js 15 + React 19: 8-сценный движок точечной анимации на `/` и открытая клиентская песочница Pulse + Atlas на `/app`. Плюс `/preview` — публичная install-страница Pulse MCP (дистрибуция).
 
 ## Verify
 
@@ -20,10 +18,11 @@ npm run verify
 ## Layout
 
 ```text
-app/         — App Router: page.tsx (лендинг), preview/ (install Pulse), bench/, dev/
-components/  — Three.js canvas + ASCII postprocessing-эффект (порт Efecto)
-scripts/     — check-preview-copy.mjs: hard-fail при регрессе публичного install-копи
-public/      — статика (видео-текстура Элли и пр.)
+app/         — App Router: page.tsx (8-сценная главная + #founder), app/ (/app sandbox), pulse/, eye/, cartographer/, preview/, bench/, dev/
+components/  — home/ (dot-story-stage + HUD + lazy dev panel), sandbox/, site/ (SiteHeader/SiteFooter), pulse/, eye/
+lib/         — dot-engine/ (физика точек + video sampler), sandbox/ (Pulse+Atlas scorer + storage), site-meta.ts
+scripts/     — check-preview-copy.mjs + test-sandbox-scorer.mjs
+public/      — media/elle-hero.mp4, media/elle-hero-poster.webp, logos/*.svg
 archive/     — zip старой версии сайта — не трогать
 ```
 

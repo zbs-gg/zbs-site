@@ -1,6 +1,7 @@
 import ClientBg from "@/components/client-bg";
 import { ScrambleText } from "@/components/scramble-text";
-import { Brand } from "@/components/brand";
+import { SiteHeader } from "@/components/site/site-header";
+import { SiteFooter } from "@/components/site/site-footer";
 import { Crumbs } from "@/components/crumbs";
 import { CopyButton } from "@/components/copy-button";
 import Link from "next/link";
@@ -28,33 +29,9 @@ export default function CartographerPage() {
         vignetteIntensity={0.7}
       />
 
+      <SiteHeader variant="flow" />
+
       <main className="page">
-        <header className="topbar">
-          <Brand />
-          <nav className="ascii-nav" aria-label="primary">
-            <Link href="/">
-              <ScrambleText text="home" />
-            </Link>
-            <a href="#problem">
-              <ScrambleText text="problem" />
-            </a>
-            <a href="#uses">
-              <ScrambleText text="use cases" />
-            </a>
-            <a href="#how">
-              <ScrambleText text="how it maps" />
-            </a>
-            <a href="#today">
-              <ScrambleText text="what ships" />
-            </a>
-            <a href="#data">
-              <ScrambleText text="your data" />
-            </a>
-            <Link href="/pulse">
-              <ScrambleText text="pulse" />
-            </Link>
-          </nav>
-        </header>
 
         <Crumbs
           trail={[
@@ -261,12 +238,7 @@ export default function CartographerPage() {
           </p>
         </section>
 
-        <footer>
-          <p className="status-line">
-            <Link href="/">zbs.gg</Link> · cartographer · a companion to{" "}
-            <Link href="/pulse">pulse</Link>
-          </p>
-        </footer>
+        <SiteFooter />
       </main>
     </>
   );

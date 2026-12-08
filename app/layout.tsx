@@ -1,11 +1,28 @@
 import type { Metadata } from "next";
-import { ClickWipe } from "@/components/click-wipe";
-import { EasterEggs } from "@/components/site/easter-eggs";
+import { Fragment_Mono, Instrument_Serif } from "next/font/google";
+import { SITE_META } from "@/lib/site-meta";
 import "./globals.css";
 
-const TITLE = "ZBS GG — memory that knows what matters";
+const fragmentMono = Fragment_Mono({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-mono",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const TITLE = "ZBS GG | Local Memory & Continuity for AI Agents";
 const DESCRIPTION =
-  "Independent research lab building empathic memory for AI companions. Pulse (engine), Heart (chat), Emo.Bench (public benchmark). MIT, one person, phuket.";
+  "ZBS GG LLC builds local-first continuity software for AI agents: Pulse memory, ZBS Eye for macOS, ZBS Researcher, and open retrieval benchmarks.";
+const TWITTER_DESCRIPTION =
+  "Local-first memory, macOS capture, and agent-harness tools by ZBS GG LLC. Try the live Pulse + Atlas sandbox at zbs.gg/app.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://zbs.gg"),
@@ -15,32 +32,31 @@ export const metadata: Metadata = {
   },
   description: DESCRIPTION,
   keywords: [
-    "AI memory",
-    "empathic memory",
-    "AI companion",
-    "retrieval",
-    "anchor-aware decay",
+    "AI agent memory",
     "state-aware retrieval",
+    "local-first AI",
+    "MCP memory server",
     "Pulse",
-    "open source",
-    "MIT",
+    "ZBS Eye",
+    "ZBS Researcher",
+    "Harness Doctor",
+    "ZBS GG LLC",
   ],
-  authors: [{ name: "Nikita Shilov", url: "https://github.com/nikshilov" }],
-  creator: "Nikita Shilov",
-  applicationName: "ZBS GG",
+  authors: [{ name: SITE_META.founder.name, url: SITE_META.founder.links.githubPersonal }],
+  creator: SITE_META.founder.name,
+  applicationName: SITE_META.brandName,
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
     url: "https://zbs.gg",
-    siteName: "ZBS GG",
+    siteName: SITE_META.legalName,
     type: "website",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
     title: TITLE,
-    description:
-      "Independent research lab. Pulse engine, Heart chat, public bench. MIT, my own money.",
+    description: TWITTER_DESCRIPTION,
     creator: "@nikshilov",
   },
   robots: {
@@ -64,12 +80,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body>
-        <ClickWipe />
-        <EasterEggs />
-        {children}
-      </body>
+    <html
+      lang="en"
+      className={`${fragmentMono.variable} ${instrumentSerif.variable}`}
+    >
+      <body>{children}</body>
     </html>
   );
 }

@@ -1,23 +1,15 @@
-# zbs.gg landing
+# zbs.gg
 
-Next.js 15 + React 19 + Three.js + `postprocessing` ASCII shader, with the
-Efecto fragment-shader as the visual layer over a video texture of Elle.
-
-The site is the corporate face of **ZBS GG Consulting** — independent
-research lab behind **Garden** (Pulse engine, Hearth chat, public bench).
-Built to support grant applications and serve as a stable home for the
-project family.
+Next.js 15 + React 19 site and interactive web product surface for **ZBS GG LLC** (Delaware, USA) — building local-first state-aware memory and multimodal continuity software for AI agents (Pulse, Atlas, ZBS Eye, ZBS Researcher, ZBS Index, Harness Doctor, Cartographer, and Emo.Bench).
 
 ---
 
 ## Stack
 
 - **Next.js 15** App Router (TS, React 19)
-- **Three.js** + **@react-three/fiber** + **@react-three/postprocessing**
-- **postprocessing** v6 with a custom Efecto-port `AsciiEffect`
-- One client `<canvas>` rendering a fullscreen `VideoTexture` with
-  cover-fit shader, all post-processed through the ASCII fragment shader
-- Vanilla CSS (no Tailwind)
+- Custom **2D Canvas dot-morphing particle engine** (`lib/dot-engine/*`) sampling H.264 video (`public/media/elle-hero.mp4`) and crisp vector shapes across 8 scroll scenes + Safe-Zone HUD
+- Client-side **Pulse + Atlas Live Sandbox** (`lib/sandbox/*`) at `/app` with deterministic scoring and `localStorage` persistence
+- Vanilla CSS (`app/globals.css`, `Fragment_Mono` + `Instrument_Serif`, no Tailwind)
 
 ---
 
@@ -26,15 +18,18 @@ project family.
 ```bash
 npm install
 npm run dev          # http://localhost:3000
+npm run verify       # tsc --noEmit + copy/compliance checks + next build
+node --test scripts/test-sandbox-scorer.mjs
 ```
 
-- `/` — landing (hero, evidence + interactive memory timeline, declared
-  (Elle), manifesto, projects, contact)
-- `/preview` — Pulse MCP install page (zero-config command, agent install
-  prompt, 90s demo video, trust boundaries, wipe path)
-- `/bench` — benchmark leaderboard + method
-- `/dev` — live debug panel (sliders for every postfx uniform; `Copy JSON`
-  exports the current preset)
+- `/` — 8-scene particle dot-morphing story (`Elle Companion` -> `Pulse + Atlas` -> `ZBS Eye` -> `Researcher + Index` -> `Harness Doctor` -> `Cartographer Map` -> `One Body` -> `Harness Team`) + solid Founder (`#founder`) outro
+- `/app` — **Pulse + Atlas Live Sandbox** (zero login, client-side state-aware memory scoring, Continuity Pack, Atlas open loops, bridge to `index.zbs.gg`)
+- `/pulse` — Pulse engine overview + install
+- `/eye` — ZBS Eye local visual context overview + install
+- `/cartographer` — Cartographer epistemic person-mapping overview
+- `/preview` — Pulse MCP install page (zero-config command, agent install prompt, trust boundaries, wipe path)
+- `/bench` — Emo.Bench leaderboard + factual evidence
+- `/dev` — internal debug route (disallowed in `robots.ts`; `?dev=1` or `Shift+D` toggles particle engine sliders on `/`)
 
 ---
 
