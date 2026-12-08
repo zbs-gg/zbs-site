@@ -3,6 +3,7 @@ export type SceneKey =
   | "pulse-atlas"
   | "eye"
   | "researcher"
+  | "zbs-index"
   | "harness-doctor"
   | "cartographer"
   | "one-body"

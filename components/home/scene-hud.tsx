@@ -51,7 +51,10 @@ function getBottomStatus(scene: SceneDef, p: number) {
     return { text: "scroll ↓ to explore", dot: false };
   }
   if (scene.key === "researcher") {
-    return { text: "live · 23 connectors · dated index", dot: true };
+    return { text: "playbook.html + agent-context.json", dot: true };
+  }
+  if (scene.key === "zbs-index") {
+    return { text: "live · 23,822 entities · index.zbs.gg", dot: true };
   }
   if (scene.key === "one-body") {
     return { text: "hover a system on the left", dot: true };

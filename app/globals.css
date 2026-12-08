@@ -1521,12 +1521,12 @@ summary:focus-visible {
 }
 
 /* =====================================================================
-   Home 8-Scene Dot Story Stage & Safe-Zone HUD (0% Overlap)
+   Home 9-Scene Dot Story Stage & Safe-Zone HUD (0% Overlap)
    ===================================================================== */
 
 .dot-story-track {
   position: relative;
-  height: 800svh;
+  height: 900svh;
   width: 100%;
   background: #050505;
 }
