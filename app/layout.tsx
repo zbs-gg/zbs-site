@@ -18,11 +18,11 @@ const instrumentSerif = Instrument_Serif({
   display: "swap",
 });
 
-const TITLE = "ZBS GG | Local-First Memory and Tools for AI Agents";
+const TITLE = "ZBS GG | Local-First Tools for AI Agents";
 const DESCRIPTION =
-  "ZBS GG LLC builds local-first tools for AI agents: Pulse memory, ZBS Eye for macOS, ZBS Researcher, the ZBS Index catalog, and Pulse memory benchmarks.";
+  "ZBS GG LLC builds local-first tools for AI agents: ZBS Eye for macOS screen and call indexing, ZBS Researcher for primary-source playbooks, and the ZBS Index catalog.";
 const TWITTER_DESCRIPTION =
-  "Local-first memory, macOS capture, and agent harness tools by ZBS GG LLC. Try the live Pulse + Atlas sandbox at zbs.gg/app.";
+  "Local-first tools for AI agents by ZBS GG LLC: ZBS Eye for macOS, ZBS Researcher, and ZBS Index.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://zbs.gg"),
@@ -32,15 +32,13 @@ export const metadata: Metadata = {
   },
   description: DESCRIPTION,
   keywords: [
-    "AI agent memory",
-    "state-aware retrieval",
     "local-first AI",
-    "MCP memory server",
-    "Pulse",
+    "AI agent tools",
+    "MCP server",
     "ZBS Eye",
     "ZBS Researcher",
     "ZBS Index",
-    "Harness Doctor",
+    "macOS call indexing",
     "ZBS GG LLC",
   ],
   authors: [{ name: SITE_META.founder.name, url: SITE_META.founder.links.githubPersonal }],

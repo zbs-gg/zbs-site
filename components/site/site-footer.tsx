@@ -9,16 +9,16 @@ export function SiteFooter() {
           <p className="zbs-footer-title">products</p>
           <ul>
             <li>
-              <Link href={SITE_META.routes.app}>Live App (/app)</Link>
-            </li>
-            <li>
-              <Link href={SITE_META.routes.pulse}>Pulse Engine</Link>
-            </li>
-            <li>
               <Link href={SITE_META.routes.eye}>ZBS Eye</Link>
             </li>
             <li>
-              <Link href={SITE_META.routes.cartographer}>Cartographer</Link>
+              <a
+                href={SITE_META.routes.researcherRepo}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                ZBS Researcher ↗
+              </a>
             </li>
             <li>
               <a
@@ -36,12 +36,6 @@ export function SiteFooter() {
           <p className="zbs-footer-title">developers</p>
           <ul>
             <li>
-              <Link href={SITE_META.routes.preview}>Install Pulse MCP</Link>
-            </li>
-            <li>
-              <Link href={SITE_META.routes.bench}>Memory Benchmarks</Link>
-            </li>
-            <li>
               <a
                 href={SITE_META.founder.links.githubOrg}
                 target="_blank"
@@ -52,20 +46,20 @@ export function SiteFooter() {
             </li>
             <li>
               <a
+                href={SITE_META.routes.eyeRepo}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                ZBS Eye repo ↗
+              </a>
+            </li>
+            <li>
+              <a
                 href={SITE_META.routes.researcherRepo}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 ZBS Researcher ↗
-              </a>
-            </li>
-            <li>
-              <a
-                href={SITE_META.routes.pulseBenchRepo}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Benchmark Receipts ↗
               </a>
             </li>
           </ul>
@@ -78,7 +72,7 @@ export function SiteFooter() {
             <li>{SITE_META.jurisdiction}</li>
             <li>
               <Link href="/#founder">
-                {SITE_META.founder.name} · Founder
+                {SITE_META.founder.name} / Founder
               </Link>
             </li>
             <li>
@@ -120,9 +114,8 @@ export function SiteFooter() {
           <p className="zbs-footer-title">trust &amp; licensing</p>
           <ul>
             <li>Local-first software</li>
-            <li>Browser sandbox: no login</li>
-            <li>Pulse: AGPL-3.0</li>
-            <li>Researcher &amp; Bench: MIT</li>
+            <li>ZBS Eye: notarized macOS</li>
+            <li>Researcher: MIT</li>
             <li>
               © {SITE_META.copyrightYear} {SITE_META.legalName}
             </li>

@@ -624,7 +624,7 @@ export function SandboxWorkspace() {
             >
               Browse ZBS Index (Live Catalog) ↗
             </a>
-            <Link href={SITE_META.routes.preview} className="z-btn-secondary">
+            <Link href={SITE_META.routes.home} className="z-btn-secondary">
               Install Pulse MCP locally
             </Link>
           </div>

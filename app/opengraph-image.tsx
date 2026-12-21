@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "ZBS GG: local-first memory for AI agents";
+export const alt = "ZBS GG: local-first tools for AI agents";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -49,7 +49,7 @@ export default async function OG() {
 
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           <div style={{ fontSize: 88, lineHeight: 1.06, letterSpacing: -2 }}>
-            Local-first memory
+            Local-first tools
           </div>
           <div
             style={{
@@ -75,7 +75,7 @@ export default async function OG() {
             borderTop: "1px solid rgba(245,245,245,0.12)",
           }}
         >
-          <span>Pulse / ZBS Eye / ZBS Researcher / Benchmarks</span>
+          <span>ZBS Eye / ZBS Researcher / ZBS Index</span>
           <span style={{ color: "rgba(245,245,245,0.4)" }}>
             zbs.gg / Delaware, USA
           </span>

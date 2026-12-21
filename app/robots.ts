@@ -5,7 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: "/dev",
+      disallow: ["/dev", "/pulse", "/bench", "/preview", "/cartographer", "/app"],
     },
     sitemap: "https://zbs.gg/sitemap.xml",
     host: "https://zbs.gg",

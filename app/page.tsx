@@ -8,25 +8,30 @@ export default function HomePage() {
     <main data-no-wipe>
       <DotStoryStage />
 
-      <section className="outro-section" id="founder" aria-label="Live application and company">
+      <section className="outro-section" id="founder" aria-label="Live tools and company">
         <div className="outro-grid">
           <div>
-            <p className="outro-kicker">live product &amp; open code</p>
+            <p className="outro-kicker">live products &amp; open code</p>
             <h1 className="outro-heading">
-              Try the memory engine in your browser.
+              Practical local tools for AI agents.
             </h1>
             <p className="outro-sub">
-              Open the Pulse + Atlas Sandbox with no login or API keys. Switch
-              working state, test anchor-aware decay, edit memories, and copy the
-              output pack. You can also browse 23,822 dated AI entries on ZBS Index.
+              Index screen and call history natively on macOS with ZBS Eye, turn
+              research goals into cited playbooks with ZBS Researcher, or browse
+              23,822 dated AI entries on ZBS Index.
             </p>
             <div className="outro-cta-row">
-              <Link href={SITE_META.routes.app} className="z-btn-primary">
-                Launch /app Sandbox
+              <Link href={SITE_META.routes.eye} className="z-btn-primary">
+                Explore ZBS Eye
               </Link>
-              <Link href={SITE_META.routes.preview} className="z-btn-secondary">
-                Install Pulse MCP
-              </Link>
+              <a
+                href={SITE_META.routes.researcherRepo}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="z-btn-secondary"
+              >
+                ZBS Researcher ↗
+              </a>
               <a
                 href={SITE_META.routes.indexExternal}
                 target="_blank"
@@ -42,7 +47,7 @@ export default function HomePage() {
             <div className="founder-head">
               <h2 className="founder-name">{SITE_META.founder.name}</h2>
               <span className="founder-entity">
-                {SITE_META.legalName} · {SITE_META.jurisdiction}
+                {SITE_META.legalName} / {SITE_META.jurisdiction}
               </span>
             </div>
             <p className="founder-bio">{SITE_META.founder.bio}</p>
