@@ -1,88 +1,43 @@
-/**
- * TwoQualities — the "two qualities, nothing else" section of /pulse.
- *
- * The core frame of the Pulse landing page: a good memory layer is invisible.
- * You only ever feel two things — (a) one endless conversation that never
- * resets (continuity), and (b) it actually knows what you're talking about
- * right now (state-aware surfacing). What's under the hood (memory engine,
- * graph, notes, whatever) explicitly does NOT matter — only these two
- * qualities do.
- *
- * Renders the full `<section id="qualities">` including its header, so the
- * page integrator can drop it in as one self-contained block. Pure copy with
- * no interactivity of its own; it is a server component. It imports the
- * existing `ScrambleText` client component for the section header (server
- * components may render client components), and composes only existing
- * globals.css classes (`.evidence`, `.section-label`, `.install-lede`,
- * `.install-cols`, `.ev-note`) plus minimal inline spacing — globals.css is
- * never touched here.
- *
- * Honesty canon (AGENTS.md): no bench numbers, no "ready"/"production"
- * claims, no Safe Mode mention. "Show, don't sell."
- *
- * Export: `TwoQualities`
- * Props: none.
- */
-
 import { ScrambleText } from "@/components/scramble-text";
 
 export function TwoQualities() {
   return (
     <section className="evidence" id="qualities">
       <h2 className="section-label">
-        <ScrambleText text="// two qualities, nothing else" />
+        <ScrambleText text="// two operational guarantees" />
       </h2>
 
       <p className="install-lede">
-        Forget how it&rsquo;s built. A good memory layer is invisible &mdash;
-        you only feel two things.
+        Bad agent memory wastes tokens and pollutes unrelated prompts. Pulse
+        optimizes for two properties engineers notice on day one.
       </p>
 
       <div className="install-cols">
         <article>
-          <h3>one endless conversation</h3>
+          <h3>selective silence</h3>
           <ul>
-            <li>
-              the agent picks up where you left off &mdash; new chat, new day,
-              new machine
-            </li>
-            <li>no re-explaining the project every morning</li>
-            <li>
-              no &ldquo;remind me what we decided&rdquo; &mdash; it already
-              carries the thread
-            </li>
-            <li>
-              the identity stays the same across model upgrades and harness
-              switches
-            </li>
+            <li>unrelated prompts receive zero injected memory</li>
+            <li>weak matches drop below threshold and stay out of context</li>
+            <li>personal notes stay separate from project decisions</li>
+            <li>compact retrieval fits inside a tight prompt budget</li>
           </ul>
         </article>
 
         <article>
-          <h3>it knows what you&rsquo;re talking about</h3>
+          <h3>inspectable local continuity</h3>
           <ul>
-            <li>
-              it surfaces the <em>right</em> past moment for what you&rsquo;re
-              asking now &mdash; not the closest keyword
-            </li>
-            <li>
-              the same question gets a different, better answer depending on
-              where you are
-            </li>
-            <li>
-              it brings back the decision that matters, not the noise around it
-            </li>
-            <li>
-              and it can show you <em>why</em> it surfaced that &mdash; every
-              time
-            </li>
+            <li>one local vault shared across Codex, Claude Code, Cursor, and OpenCode</li>
+            <li>decisions and constraints carry over without re-explaining the repo</li>
+            <li>explicit <code>pulse_memory</code> writes with durable receipts</li>
+            <li>fail-open runtime: memory errors never block your coding session</li>
           </ul>
         </article>
       </div>
 
       <p className="ev-note">
-        Under the hood it&rsquo;s a state-aware memory engine. You&rsquo;ll
-        never have to care. If those two qualities hold, it&rsquo;s working.
+        Inspect or erase everything locally with <code>pulse home</code> and{" "}
+        <code>pulse wipe</code>. Measured scores live on{" "}
+        <a href="/bench">zbs.gg/bench</a>.
       </p>
     </section>
   );

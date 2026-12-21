@@ -1,5 +1,5 @@
 export type SceneKey =
-  | "elle"
+  | "core"
   | "pulse-atlas"
   | "eye"
   | "researcher"

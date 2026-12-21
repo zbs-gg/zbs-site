@@ -29,7 +29,7 @@ appearsBefore("npx @zbs-gg/pulse@preview init claude-code", "claude mcp add puls
 for (const required of [
   "https://github.com/zbs-gg/pulse",
   "npm view @zbs-gg/pulse dist-tags",
-  "0.6.4",
+  "0.7.2",
   "pulse doctor",
   "pulse demo",
   "pulse demo --clean",
@@ -96,15 +96,20 @@ for (const [name, source] of [
 }
 
 for (const required of [
-  "Pulse Factual Bench",
-  "38 gold probes",
-  "8 host-extracted docs",
-  "21.1%",
-  "23.7%",
-  "no significant difference",
+  "55.83%",
+  "78.37%",
+  "0 / 100",
+  "github.com/zbs-gg/pulse-bench",
+  "80.13%",
+  "all-MiniLM-L6-v2",
 ]) {
-  assert.match(bench, new RegExp(required.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), `missing /bench FFB result ${required}`);
+  assert.match(bench, new RegExp(required.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), `missing /bench verified metric ${required}`);
 }
+
+assert.ok(existsSync(join(root, "public/llms.txt")), "missing public/llms.txt");
+const llmsTxt = readFileSync(join(root, "public/llms.txt"), "utf8");
+assert.match(llmsTxt, /github\.com\/zbs-gg\/pulse-bench/, "llms.txt must link to zbs-gg/pulse-bench");
+assert.doesNotMatch(llmsTxt, /\belle\b/i, "llms.txt must not reference Elle");
 
 // Compliance & media gates
 assert.match(siteMeta, /ZBS GG LLC/, "siteMeta must specify ZBS GG LLC");
@@ -129,14 +134,16 @@ for (const folder of ["app", "components", "lib"]) {
     assert.doesNotMatch(txt, /\bconsulting\b/i, `Forbidden word "Consulting" found in ${f}`);
     assert.doesNotMatch(txt, /zaebis|заебись/i, `Forbidden profanity found in ${f}`);
     assert.doesNotMatch(txt, /data:video\/mp4;base64/i, `Forbidden inline base64 video found in ${f}`);
+    assert.doesNotMatch(txt, /emo[-.]bench|pulse-paper|Independent research lab|\b0\.416\b|\b0\.293\b|elle-hero/i, `Stale legacy claim found in ${f}`);
   }
 }
 
 const labHtml = readFileSync(join(root, "public/lab.html"), "utf8");
 assert.doesNotMatch(labHtml, /\bconsulting\b/i, 'Forbidden word "Consulting" found in public/lab.html');
+assert.doesNotMatch(labHtml, /emo[-.]bench|pulse-paper|Independent research lab|\b0\.416\b|\b0\.419\b|\b0\.293\b|and paper/i, 'Stale legacy claim found in public/lab.html');
 
-assert.ok(existsSync(join(root, "public/media/elle-hero.mp4")), "missing public/media/elle-hero.mp4");
-assert.ok(existsSync(join(root, "public/media/elle-hero-poster.webp")), "missing public/media/elle-hero-poster.webp");
+assert.ok(existsSync(join(root, "public/media/core-hero.mp4")), "missing public/media/core-hero.mp4");
+assert.ok(existsSync(join(root, "public/media/core-hero-poster.webp")), "missing public/media/core-hero-poster.webp");
 
 for (const logo of [
   "youtube", "reddit", "x", "telegram", "instagram", "tiktok",

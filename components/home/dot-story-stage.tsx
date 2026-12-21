@@ -119,8 +119,8 @@ export function DotStoryStage() {
           <video
             ref={videoRef}
             className="dot-video-source"
-            src="/media/elle-hero.mp4"
-            poster="/media/elle-hero-poster.webp"
+            src="/media/core-hero.mp4"
+            poster="/media/core-hero-poster.webp"
             autoPlay
             muted
             loop

@@ -4,23 +4,20 @@ import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { Crumbs } from "@/components/crumbs";
 import { CopyButton } from "@/components/copy-button";
-import { MemoryTimeline } from "@/components/memory-timeline";
 import { TwoQualities } from "@/components/pulse/qualities";
 import { TheProblem } from "@/components/pulse/problem";
-import { RetrievalContrast } from "@/components/pulse/retrieval-contrast";
 import { Comparison } from "@/components/pulse/comparison";
 import { InstallButtons, StickyInstallBar } from "@/components/pulse/install";
 import Link from "next/link";
 
 export const metadata = {
-  title: "pulse — one endless conversation that knows what matters · zbs.gg",
+  title: "pulse: local-first memory for AI coding agents | zbs.gg",
   description:
-    "Pulse gives every AI agent two things it doesn't have on its own: one conversation that never resets, and the sense that it knows what you're talking about right now. Local-first, state-aware memory for any MCP host. Raw transcript capture off by default.",
+    "Pulse gives Codex, Claude Code, Cursor, and OpenCode local-first project memory over SQLite and BGE-M3. It stays silent on unrelated prompts, fails open, and keeps raw transcripts off by default.",
 };
 
-const repoUrl = "https://github.com/zbs-gg/pulse";
-const primaryCommand = "npx @zbs-gg/pulse@preview init claude-code";
-const demoVideoUrl = "https://www.zbs.gg/pulse-demo.mp4";
+const stableCommand = "npx -y @zbs-gg/pulse@0.7.2 init codex";
+const previewCommand = "npx -y @zbs-gg/pulse@preview init claude-code";
 
 export default function PulsePage() {
   return (
@@ -39,8 +36,7 @@ export default function PulsePage() {
 
       <SiteHeader variant="flow" />
 
-      <main className="page">
-
+      <main className="page editorial-page">
         <Crumbs
           trail={[
             { label: "zbs.gg", href: "/" },
@@ -48,101 +44,94 @@ export default function PulsePage() {
           ]}
         />
 
-        {/* SECTION 0 — Hero */}
         <section className="hero install-hero" id="hero">
           <h1 className="hero-line">
-            <ScrambleText text="One endless conversation with your AI." />
+            <ScrambleText text="Local memory that stays quiet until needed." />
           </h1>
           <p className="install-lede">
-            Pulse gives every AI agent two things it doesn&rsquo;t have on its
-            own: the feeling of <em>one conversation that never resets</em>, and
-            the sense that it actually <em>knows what you&rsquo;re talking about
-            right now</em>. Whatever it does under the hood &mdash; memory,
-            notes, a graph &mdash; doesn&rsquo;t matter. Those two qualities do.
-            Local-first, structured memories, raw transcript capture off by
-            default.
+            Pulse Personal runs locally inside Codex, Claude Code, Cursor, and
+            OpenCode over SQLite and BGE-M3. It recalls relevant project decisions
+            in a small context budget, stays silent on unrelated questions, and
+            exposes one write tool (<code>pulse_memory</code>) with raw transcript
+            capture off by default.
           </p>
 
-          <div className="cmd-block" aria-label="Pulse install — Claude Code, full engine">
-            <span className="cmd-label">install — Claude Code, full engine</span>
+          <div className="cmd-block" aria-label="Pulse Personal stable install">
+            <span className="cmd-label">stable 0.7.2 (Apple Silicon) / @preview 0.8.3</span>
+            <div className="cmd-row" style={{ marginBottom: "0.6rem" }}>
+              <code>{stableCommand}</code>
+              <CopyButton text={stableCommand} label="copy command" />
+            </div>
             <div className="cmd-row">
-              <code>{primaryCommand}</code>
-              <CopyButton text={primaryCommand} label="copy command" />
+              <code>{previewCommand}</code>
+              <CopyButton text={previewCommand} label="copy preview" />
             </div>
           </div>
 
           <p className="status-line">
-            <span className="live">● live on npm</span> · developer preview ·
-            local-first · backend LLM off by default ·{" "}
-            <Link href="/app" className="zbs-inline-accent">
-              Try Live Sandbox (/app) →
+            <span className="live">● live on npm</span> / 0.7.2 stable / 0.8.3 preview /
+            local SQLite + BGE-M3 / fail-open /{" "}
+            <Link href="/bench" className="zbs-inline-accent" style={{ whiteSpace: "nowrap" }}>
+              Benchmark receipts (/bench) →
+            </Link>{" "}
+            /{" "}
+            <Link href="/app" className="zbs-inline-accent" style={{ whiteSpace: "nowrap" }}>
+              Browser sandbox (/app) →
             </Link>
           </p>
         </section>
 
-        {/* SECTION 1 — Two Qualities */}
         <TwoQualities />
-
-        {/* SECTION 2 — The Problem */}
         <TheProblem />
 
-        {/* SECTION 3 — How Pulse holds both */}
-        <section className="evidence" id="how">
+        <section className="evidence" id="architecture">
           <h2 className="section-label">
-            <ScrambleText text="// how pulse holds both" />
+            <ScrambleText text="// how it works on your machine" />
           </h2>
-          <p className="install-lede">
-            Two mechanisms, mapped to the two qualities. <em>What survives</em>{" "}
-            keeps the conversation continuous. <em>What surfaces now</em> is how
-            it knows what you&rsquo;re talking about.
-          </p>
-
-          {/* 3a — Continuity → MemoryTimeline */}
-          <p className="ev-note">
-            ◆ structural anchors stay bright. ● regular events fade. Anchor-aware
-            decay decides what stays vivid and what&rsquo;s allowed to blur
-            &mdash; so months later the call you couldn&rsquo;t take is still
-            there, and Tuesday&rsquo;s coffee isn&rsquo;t in the way. That&rsquo;s
-            continuity that doesn&rsquo;t drown.
-          </p>
-          <MemoryTimeline />
-
-          {/* 3b — Understanding → RetrievalContrast */}
-          <p className="install-lede" style={{ marginTop: "2.5rem" }}>
-            Same question, different state, different memory &mdash; with the
-            reason on every card. Drag the state toggle: the agent navigates the{" "}
-            <em>same</em> history two different ways depending on what you
-            actually need right now.
-          </p>
-          <RetrievalContrast />
-
-          {/* 3c — See it run → recorded demo */}
-          <p className="install-lede" style={{ marginTop: "2.5rem" }}>
-            A real run of <code>pulse demo</code> on the live engine: a labeled,
-            simulated corpus seeds in, one question runs in three user states,
-            three different answers come back with their reasons &mdash; then the
-            continuity pack the next session receives, then the wipe.
-          </p>
-          <video
-            className="demo-video"
-            src="/pulse-demo.mp4"
-            controls
-            preload="metadata"
-            playsInline
-          />
-          <p className="demo-fallback">
-            if the embedded player does not start,{" "}
-            <a href={demoVideoUrl} target="_blank" rel="noopener">
-              open the demo video directly
-            </a>
-            .
-          </p>
+          <ul className="ev-rows">
+            <li>
+              <span className="ev-key">Local store</span>
+              <span className="ev-val">
+                One SQLite vault per owner on disk, indexed locally with BGE-M3. No
+                cloud account, Docker stack, or backend LLM key required.
+              </span>
+            </li>
+            <li>
+              <span className="ev-key">One write tool</span>
+              <span className="ev-val">
+                Agents call <code>pulse_memory</code> during ordinary turns to store
+                compact decisions, constraints, open questions, and corrections.
+                The daemon rejects secrets, local paths, and raw transcripts.
+              </span>
+            </li>
+            <li>
+              <span className="ev-key">Fail-open boundary</span>
+              <span className="ev-val">
+                If the daemon stops or errors, file edits, shell tools, and session
+                controls keep running normally without blocking the host or triggering
+                extra turns.
+              </span>
+            </li>
+            <li>
+              <span className="ev-key">Memory Home</span>
+              <span className="ev-val">
+                Run <code>pulse home</code> to inspect, edit, or delete records and
+                verify last recall/write receipts without storing prompt text.
+              </span>
+            </li>
+            <li>
+              <span className="ev-key">Next generation</span>
+              <span className="ev-val">
+                Internal workflows are testing a lightweight Rust + SQLite FTS5 daemon
+                with tiered file indexing and epoch rotation. It ships only after
+                passing a frozen holdout suite.
+              </span>
+            </li>
+          </ul>
         </section>
 
-        {/* SECTION 4 — Comparison */}
         <Comparison />
 
-        {/* SECTION 5 — Install CTA */}
         <section className="evidence" id="install">
           <h2 className="section-label">
             <ScrambleText text="// install" />
@@ -153,7 +142,7 @@ export default function PulsePage() {
         <SiteFooter />
       </main>
 
-      <StickyInstallBar hideWhenInstallVisible />
+      <StickyInstallBar hideWhenInstallVisible hideWhileHeroVisible />
     </>
   );
 }

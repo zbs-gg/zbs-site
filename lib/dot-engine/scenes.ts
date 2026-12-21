@@ -4,7 +4,7 @@ import type { BodySystemKey, SceneDef } from "./types";
 export const SCENES: readonly SceneDef[] = [
   {
     id: "01",
-    key: "elle",
+    key: "core",
     label: "Local Agent Core",
     specs: [
       "Works with any AI model",
@@ -121,7 +121,7 @@ export const SCENES: readonly SceneDef[] = [
     title: "Modular agent stack.",
     body: "Eye indexes calls, Pulse ranks memory, Atlas tracks loops, Researcher builds playbooks, and Doctor audits runs. Run any module standalone or wire them over MCP.",
     phrase: "Works inside Claude Code, Codex, or your own agent.",
-    ctaLabel: "Read Emo.Bench",
+    ctaLabel: "Read Benchmarks",
     ctaHref: SITE_META.routes.bench,
   },
   {

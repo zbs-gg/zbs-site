@@ -47,7 +47,7 @@ function ActionLink({
 }
 
 function getBottomStatus(scene: SceneDef, p: number) {
-  if (scene.key === "elle" && p < 0.25) {
+  if (scene.key === "core" && p < 0.25) {
     return { text: "scroll ↓ to explore", dot: false };
   }
   if (scene.key === "researcher") {

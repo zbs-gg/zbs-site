@@ -57,7 +57,7 @@ const EVENTS: EventDot[] = [
   { text: "morning coffee",               daysAgo: 1,   base: 0.40, anchor: false },
 ];
 
-// decay constants — match Pulse v3 paper defaults
+// decay constants — sandbox visual defaults
 const LAMBDA_REG     = 0.005;   // half-life ~139 days
 const LAMBDA_ANCHOR  = 0.0005;  // half-life ~1386 days
 const ANCHOR_FLOOR   = 0.85;    // anchor never sinks below this (× base)

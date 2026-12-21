@@ -7,7 +7,7 @@ export const SITE_META = {
   founder: {
     name: "Nikita Shilov",
     role: "Founder, ZBS GG LLC",
-    bio: "Nikita Shilov has shipped applied ML systems since 2018 and founded ZBS GG LLC in Delaware. He builds local-first agent tools in public at github.com/zbs-gg: Pulse, ZBS Eye, ZBS Researcher, ZBS Index, and Emo.Bench.",
+    bio: "Nikita Shilov has shipped applied ML systems since 2018 and founded ZBS GG LLC in Delaware. He builds local-first agent tools in public at github.com/zbs-gg: Pulse, ZBS Eye, ZBS Researcher, ZBS Index, and Pulse Bench.",
     links: {
       linkedin: "https://www.linkedin.com/in/nikshilov",
       githubPersonal: "https://github.com/nikshilov",
@@ -29,7 +29,6 @@ export const SITE_META = {
     researcherRepo: "https://github.com/zbs-gg/zbs-researcher",
     pulseRepo: "https://github.com/zbs-gg/pulse",
     eyeRepo: "https://github.com/zbs-gg/eye",
-    emoBenchRepo: "https://github.com/zbs-gg/emo-bench",
-    pulsePaperRepo: "https://github.com/zbs-gg/pulse-paper",
+    pulseBenchRepo: "https://github.com/zbs-gg/pulse-bench",
   },
 } as const;

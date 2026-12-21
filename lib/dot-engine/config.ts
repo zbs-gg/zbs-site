@@ -105,7 +105,7 @@ export interface SliderSpec {
 
 export const DEV_SLIDER_GROUPS: Array<{ title: string; items: SliderSpec[] }> = [
   {
-    title: "VIDEO · ELLE",
+    title: "VIDEO / CORE",
     items: [
       { key: "vst", label: "grid step", min: 5, max: 20, step: 1 },
       { key: "vco", label: "contrast", min: 0.6, max: 2.2, step: 0.05 },

@@ -276,7 +276,7 @@ export class DotEngine {
     const f: Record<string, SampledForm> = {};
     const { size, ox, oy } = this.stage;
     for (const s of SCENES) {
-      if (s.key === "elle") continue;
+      if (s.key === "core") continue;
       if (s.key === "one-body") {
         f[s.key] = buildOneBodyForm(this.bodyPts, this.stage);
       } else if (s.key === "harness-team") {
@@ -341,8 +341,8 @@ export class DotEngine {
 
     const forms = this.getForms();
     const fallbackEye = forms["eye"];
-    const FA = kA === "elle" ? this.sampler.form || fallbackEye : forms[kA];
-    const FB = kB === "elle" ? this.sampler.form || fallbackEye : forms[kB];
+    const FA = kA === "core" ? this.sampler.form || fallbackEye : forms[kA];
+    const FB = kB === "core" ? this.sampler.form || fallbackEye : forms[kB];
 
     // Researcher logo readiness (always active cleanly on researcher scene or when settled)
     const resActive =
@@ -419,7 +419,7 @@ export class DotEngine {
     o.textBaseline = "middle";
 
     const ledMode =
-      kA === "elle" &&
+      kA === "core" &&
       t < 0.12 &&
       !this.reducedMotion &&
       this.sampler.form != null &&

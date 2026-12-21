@@ -11,7 +11,7 @@ export const APP_COPY = {
   subtitle:
     "Run one engineering query across three user states to inspect how Pulse ranks memories and Atlas prioritizes open loops.",
   disclaimer:
-    "All 6 starter memories and 3 open loops belong to a labeled SIMULATED DEMO CORPUS for Checkout API v2. Scores illustrate state-conditioned ranking and anchor-aware decay, separate from Emo.Bench numbers.",
+    "All 6 starter memories and 3 open loops belong to a labeled SIMULATED DEMO CORPUS for Checkout API v2. Scores illustrate interactive ranking and decay inside the browser sandbox, separate from published Pulse Bench results.",
 } as const;
 
 export const USER_STATES: Record<

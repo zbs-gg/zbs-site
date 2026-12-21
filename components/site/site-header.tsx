@@ -122,7 +122,7 @@ export function SiteHeader({
                 onClick={() => setProductsOpen(false)}
               >
                 <span>Pulse</span>
-                <span className="zbs-menu-sub">state-aware memory</span>
+                <span className="zbs-menu-sub">local-first memory</span>
               </Link>
               <Link
                 href={SITE_META.routes.eye}

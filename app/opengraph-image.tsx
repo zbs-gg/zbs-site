@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "ZBS GG — memory that knows what matters";
+export const alt = "ZBS GG: local-first memory for AI agents";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -16,7 +16,7 @@ export default async function OG() {
           flexDirection: "column",
           justifyContent: "space-between",
           background:
-            "radial-gradient(circle at 30% 40%, rgba(192,132,252,0.12), transparent 55%), radial-gradient(circle at 80% 70%, rgba(125,249,255,0.10), transparent 50%), #050505",
+            "radial-gradient(circle at 30% 40%, rgba(125,249,255,0.09), transparent 55%), #050505",
           color: "#f5f5f5",
           padding: "72px",
           fontFamily:
@@ -36,7 +36,7 @@ export default async function OG() {
         >
           <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
             <span style={{ color: "rgba(245,245,245,0.4)", fontSize: 14, letterSpacing: 6 }}>
-              ▪ INDEPENDENT RESEARCH LAB
+              ZBS GG LLC
             </span>
             <span style={{ color: "#f5f5f5", letterSpacing: 8, fontWeight: 500, fontSize: 28 }}>
               ZBS GG
@@ -47,19 +47,19 @@ export default async function OG() {
           </div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-          <div style={{ fontSize: 104, lineHeight: 1.04, letterSpacing: -2 }}>
-            memory that knows
+        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <div style={{ fontSize: 88, lineHeight: 1.06, letterSpacing: -2 }}>
+            Local-first memory
           </div>
           <div
             style={{
-              fontSize: 104,
-              lineHeight: 1.04,
+              fontSize: 88,
+              lineHeight: 1.06,
               letterSpacing: -2,
-              color: "rgba(245,245,245,0.5)",
+              color: "rgba(245,245,245,0.55)",
             }}
           >
-            what matters.
+            for AI agents.
           </div>
         </div>
 
@@ -69,17 +69,15 @@ export default async function OG() {
             justifyContent: "space-between",
             alignItems: "flex-end",
             fontSize: 18,
-            color: "rgba(245,245,245,0.5)",
+            color: "rgba(245,245,245,0.55)",
             letterSpacing: 2,
             paddingTop: 24,
             borderTop: "1px solid rgba(245,245,245,0.12)",
           }}
         >
-          <span>
-            Pulse · Heart · Emo.Bench
-          </span>
-          <span style={{ color: "rgba(245,245,245,0.35)" }}>
-            MIT · phuket · stateful R@3 = 0.419
+          <span>Pulse / ZBS Eye / ZBS Researcher / Benchmarks</span>
+          <span style={{ color: "rgba(245,245,245,0.4)" }}>
+            zbs.gg / Delaware, USA
           </span>
         </div>
       </div>

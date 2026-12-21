@@ -62,19 +62,19 @@ export function InstallButtons() {
     <div>
       <p className="install-lede">
         One command for the full engine in Claude Code. Or add the
-        compatibility fallback to another host — clearly labeled, because it&apos;s
-        keyword recall, not the Pulse engine.
+        compatibility fallback to another host (clearly labeled as
+        keyword recall, not the Pulse engine).
       </p>
 
       {/* PRIMARY — full engine (Claude Code) */}
       <div className="cmd-block" aria-label="Pulse full engine — Claude Code">
-        <span className="cmd-label">full engine — Claude Code</span>
+        <span className="cmd-label">full engine: Claude Code</span>
         <div className="cmd-row" style={{ marginBottom: "0.7rem" }}>
           <a className="btn-ascii" href={CLAUDE_HREF} onClick={() => posthog.capture("install_deep_link_clicked", { harness: "claude_code", source: "install_buttons" })}>
             Open in Claude Code
           </a>
           <span className="cmd-note" style={{ flex: "0 1 auto" }}>
-            deep link — if nothing opens, run the command below
+            deep link (if nothing opens, run the command below)
           </span>
         </div>
         <div className="cmd-row">
@@ -83,15 +83,15 @@ export function InstallButtons() {
         </div>
         <div className="cmd-row" style={{ marginTop: "0.5rem" }}>
           <span className="cmd-note">
-            this is the full state-aware engine · then run pulse doctor, then
-            pulse demo
+            this is the full local SQLite + BGE-M3 engine. Next run pulse doctor and
+            pulse demo.
           </span>
         </div>
       </div>
 
       <p className="status-line">
-        <span className="live">● live on npm</span> · developer preview ·
-        local-first · backend LLM off by default
+        <span className="live">● live on npm</span> / developer preview /
+        local-first / backend LLM off by default
       </p>
 
       {/* SECONDARY — Safe Mode (clearly labeled fallback) */}
@@ -106,11 +106,11 @@ export function InstallButtons() {
             margin: "0 0 0.5rem",
           }}
         >
-          Safe Mode · keyword recall (not the full engine)
+          Safe Mode: keyword recall (not the full engine)
         </h3>
         <p className="ev-note faint" style={{ borderTop: "none", paddingTop: 0, marginTop: 0 }}>
-          keyword recall only — this is the compatibility fallback, not Pulse
-          retrieval. no benchmark claim applies here, and pulse doctor will say
+          keyword recall only: compatibility fallback without Pulse semantic
+          retrieval. No benchmark claim applies here, and pulse doctor will say
           so.
         </p>
 
@@ -160,7 +160,7 @@ export function InstallButtons() {
 
           {/* Codex */}
           <article>
-            <h3>Codex</h3>
+            <h3>Codex (MCP fallback)</h3>
             <div className="cmd-block" aria-label="Add Pulse Safe Mode to Codex">
               <span className="cmd-label">Codex</span>
               <div className="cmd-row">
@@ -168,7 +168,7 @@ export function InstallButtons() {
                 <CopyButton text={CODEX_CMD} label="copy for Codex" posthogEvent="install_command_copied" posthogProps={{ harness: "codex", source: "install_buttons" }} />
               </div>
               <div className="cmd-row" style={{ marginTop: "0.5rem" }}>
-                <span className="cmd-note">no deep link — copy and run</span>
+                <span className="cmd-note">no deep link: copy and run</span>
               </div>
             </div>
           </article>
@@ -176,8 +176,8 @@ export function InstallButtons() {
 
         {/* claude.ai — no button */}
         <p className="quiet-line">
-          claude.ai supports remote connectors only — there&apos;s no local
-          install here. Use Claude Code, Cursor, VS Code, or another local MCP
+          claude.ai supports remote connectors only, with no local
+          install. Use Claude Code, Cursor, VS Code, or another local MCP
           host above.
         </p>
       </div>
@@ -188,24 +188,46 @@ export function InstallButtons() {
 type StickyInstallBarProps = {
   /** Fade the bar out once #install scrolls into view. Default false (always-on). */
   hideWhenInstallVisible?: boolean;
+  /** Keep the bar hidden while #hero is still visible to avoid duplicate CTA above the fold. */
+  hideWhileHeroVisible?: boolean;
 };
 
 export function StickyInstallBar({
   hideWhenInstallVisible = false,
+  hideWhileHeroVisible = false,
 }: StickyInstallBarProps) {
-  const [hidden, setHidden] = useState(false);
+  const [installVisible, setInstallVisible] = useState(false);
+  const [heroVisible, setHeroVisible] = useState(hideWhileHeroVisible);
 
   useEffect(() => {
-    if (!hideWhenInstallVisible) return;
-    const target = document.getElementById("install");
-    if (!target || typeof IntersectionObserver === "undefined") return;
-    const obs = new IntersectionObserver(
-      ([entry]) => setHidden(entry.isIntersecting),
-      { rootMargin: "0px 0px -20% 0px" }
-    );
-    obs.observe(target);
-    return () => obs.disconnect();
-  }, [hideWhenInstallVisible]);
+    if (typeof IntersectionObserver === "undefined") return;
+    const obsList: IntersectionObserver[] = [];
+    if (hideWhenInstallVisible) {
+      const target = document.getElementById("install");
+      if (target) {
+        const obs = new IntersectionObserver(
+          ([entry]) => setInstallVisible(entry.isIntersecting),
+          { rootMargin: "0px 0px -20% 0px" }
+        );
+        obs.observe(target);
+        obsList.push(obs);
+      }
+    }
+    if (hideWhileHeroVisible) {
+      const hero = document.getElementById("hero");
+      if (hero) {
+        const obs = new IntersectionObserver(
+          ([entry]) => setHeroVisible(entry.isIntersecting),
+          { rootMargin: "-10% 0px 0px 0px" }
+        );
+        obs.observe(hero);
+        obsList.push(obs);
+      }
+    }
+    return () => obsList.forEach((o) => o.disconnect());
+  }, [hideWhenInstallVisible, hideWhileHeroVisible]);
+
+  const hidden = installVisible || heroVisible;
 
   return (
     <div
@@ -251,7 +273,7 @@ export function StickyInstallBar({
             whiteSpace: "nowrap",
           }}
         >
-          pulse · local preview
+          pulse local preview
         </span>
 
         <a className="btn-ascii" href={CLAUDE_HREF} style={{ fontSize: "0.8rem" }} onClick={() => posthog.capture("install_deep_link_clicked", { harness: "claude_code", source: "sticky_bar" })}>
@@ -283,13 +305,14 @@ export function StickyInstallBar({
       <style jsx>{`
         @media (max-width: 820px) {
           .pulse-sticky-inner {
-            row-gap: 0.4rem;
+            gap: 0.55rem;
+            padding: 0.5rem 0.9rem;
+            flex-wrap: nowrap;
+            justify-content: space-between;
           }
-          .pulse-sticky-label {
-            flex-basis: 100%;
-          }
+          .pulse-sticky-label,
           .pulse-sticky-safe {
-            margin-left: 0 !important;
+            display: none !important;
           }
         }
       `}</style>

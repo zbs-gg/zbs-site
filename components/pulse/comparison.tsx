@@ -1,32 +1,15 @@
-// components/pulse/comparison.tsx
-//
-// Comparison — Pulse vs claude-mem vs Mem0, judged strictly along the two
-// qualities that matter (continuity + state-aware understanding) plus fit.
-//
-// Honest by design: it says where each tool is genuinely good and where it may
-// not fit, never invents a weakness, and carries NO benchmark numbers (canon —
-// bench claims live only on /bench, not here, and never near a fallback).
-//
-// Pure copy, no interactivity → server component (no "use client" directive).
-// Renders the §4 section: its own <section className="evidence" id="compare">
-// wrapper + <h2 className="section-label"> header (composed via ScrambleText)
-// so the page integrator only has to drop <Comparison /> in.
-//
-// Props: none.
-// Export: Comparison
-
 import { ScrambleText } from "@/components/scramble-text";
 
 export function Comparison() {
   return (
     <section className="evidence" id="compare">
       <h2 className="section-label">
-        <ScrambleText text="// pulse vs the alternatives" />
+        <ScrambleText text="// pulse vs alternatives" />
       </h2>
 
       <p className="install-lede">
-        Other tools do real things well. Here&apos;s an honest read along the
-        only two axes that matter — and where each one may not fit.
+        Each tool fits a different workflow and carries a different architectural
+        tradeoff.
       </p>
 
       <div className="install-cols">
@@ -34,81 +17,50 @@ export function Comparison() {
           <h3>claude-mem</h3>
           <ul>
             <li>
-              <em style={{ color: "var(--fg)", fontStyle: "normal" }}>
-                good at:
-              </em>{" "}
-              clean, automatic capture of your Claude sessions — solid
-              continuity inside Claude
+              <em style={{ color: "var(--fg)", fontStyle: "normal" }}>fit:</em>{" "}
+              automatic capture tightly integrated inside Claude Code sessions
             </li>
             <li>
-              <em style={{ color: "var(--fg)", fontStyle: "normal" }}>
-                may not fit:
-              </em>{" "}
-              it&apos;s tied to the Claude/Claude-Code world; it recalls what you
-              discussed, not the <em style={{ fontStyle: "italic" }}>right</em>{" "}
-              moment for your current state
-            </li>
-            <li>
-              one quality strong (continuity in-tool), the second thinner (no
-              state-aware surfacing)
+              <em style={{ color: "var(--fg)", fontStyle: "normal" }}>tradeoff:</em>{" "}
+              single-host scope and noisier context injection on unrelated turns
             </li>
           </ul>
         </article>
 
         <article>
-          <h3>Mem0</h3>
+          <h3>Mem0 / Zep</h3>
           <ul>
             <li>
-              <em style={{ color: "var(--fg)", fontStyle: "normal" }}>
-                good at:
-              </em>{" "}
-              a capable, general memory API — facts and notes you can query from
-              your own app
+              <em style={{ color: "var(--fg)", fontStyle: "normal" }}>fit:</em>{" "}
+              managed cloud memory APIs for multi-user apps you build yourself
             </li>
             <li>
-              <em style={{ color: "var(--fg)", fontStyle: "normal" }}>
-                may not fit:
-              </em>{" "}
-              it&apos;s a backend you wire up and host; it stores what was said,
-              with no notion of <em style={{ fontStyle: "italic" }}>which</em>{" "}
-              memory matters for <em style={{ fontStyle: "italic" }}>this</em>{" "}
-              moment
-            </li>
-            <li>
-              great building block; not a drop-in companion that just works in
-              your agent
+              <em style={{ color: "var(--fg)", fontStyle: "normal" }}>tradeoff:</em>{" "}
+              cloud dependency and eager retrieval on unrelated turns (mem0 leaked
+              personal facts 100/100 on our holdout; Zep did not complete that run)
             </li>
           </ul>
         </article>
 
         <article>
-          <h3>Pulse</h3>
+          <h3>Pulse Personal</h3>
           <ul>
             <li>
-              works in <em style={{ fontStyle: "italic" }}>every</em> harness —
-              Claude Code, Cursor, VS Code, Codex, any MCP host
-            </li>
-            <li>configurable to any setup, and one-touch to install</li>
-            <li>
-              local embedders option — your memory and your context stay on your
-              machine
+              local SQLite + BGE-M3 shared across Codex, Claude Code, Cursor, and
+              OpenCode
             </li>
             <li>
-              both qualities by design: continuity that doesn&apos;t drown, and
-              state-aware surfacing that knows what you mean now
+              silent on unrelated queries, bounded context budget, fail-open hooks
+            </li>
+            <li>
+              no cloud account or raw transcript capture by default
             </li>
           </ul>
         </article>
       </div>
 
-      <p className="ev-note">
-        Pulse isn&apos;t &ldquo;more memory.&rdquo; It&apos;s the two qualities,
-        in whatever tool you already use, with nothing leaving the machine unless
-        you turn it on.
-      </p>
-
       <p className="ev-note faint">
-        no benchmark numbers on this page — those, with full methodology, live at{" "}
+        Benchmark figures and SHA-256 receipts live at{" "}
         <a href="/bench">zbs.gg/bench</a>.
       </p>
     </section>

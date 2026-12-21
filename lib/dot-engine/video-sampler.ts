@@ -83,7 +83,7 @@ export class HeroVideoSampler {
           this.sampleSource(img, img.naturalWidth, img.naturalHeight, stage, cfg, true);
         }
       };
-      img.src = "/media/elle-hero-poster.webp";
+      img.src = "/media/core-hero-poster.webp";
     }
 
     if (this.reducedMotion) {
@@ -444,9 +444,9 @@ export class HeroVideoSampler {
       for (let i = 0; i < 3000; i++) {
         trimmed.push(pts[Math.floor(i * k)]);
       }
-      this.form = { id: "elle", t: trimmed };
+      this.form = { id: "core", t: trimmed };
     } else {
-      this.form = { id: "elle", t: pts };
+      this.form = { id: "core", t: pts };
     }
     return true;
   }

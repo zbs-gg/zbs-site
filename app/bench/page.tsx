@@ -6,93 +6,59 @@ import { Crumbs } from "@/components/crumbs";
 import Link from "next/link";
 
 export const metadata = {
-  title: "bench — zbs.gg",
+  title: "pulse memory benchmarks | zbs.gg",
   description:
-    "Empathic Memory Benchmark v3, n=100 probe suite. Pulse v3 vs cosine/hybrid baselines and Mem0, Graphiti (Zep), LangMem, LlamaIndex, OpenAI Memory, claude-mem adapters. Pulse leads the stateful axis; cosine leads overall. Open source, reproducible.",
+    "Pulse 0.8.x benchmark receipts across selective silence (0/100 unrelated personal-memory leakage), a real multilingual archive (55.83%), and public LoCoMo (78.37% raw-turn, 80.13% equal-model candidate).",
 };
 
-type Row = {
+type SilenceRow = {
   system: string;
-  overall: number;
-  core: number;
-  stateful: number;
-  multi: number;
-  chain: number;
+  recall: string;
+  fabricated: string;
+  leakage: string;
   isOurs?: boolean;
 };
 
-// Primary n=100 deterministic Recall@3 suite (paper Table 1, Cohere embed-v4.0
-// backbone, frozen 2026-05-16 snapshot). Honest ordering by overall R@3:
-// cosine leads overall, core and chain. Pulse v3 leads stateful and
-// multi-signal. The paper states this plainly and so do we.
-const PRIMARY: Row[] = [
-  { system: "cosine", overall: 0.420, core: 0.583, stateful: 0.343, multi: 0.307, chain: 0.533 },
-  { system: "Pulse v3", overall: 0.416, core: 0.517, stateful: 0.419, multi: 0.333, chain: 0.412, isOurs: true },
-  { system: "cosine_state", overall: 0.390, core: 0.517, stateful: 0.314, multi: 0.293, chain: 0.517 },
-  { system: "hybrid", overall: 0.285, core: 0.500, stateful: 0.219, multi: 0.173, chain: 0.325 },
-  { system: "hybrid_state", overall: 0.262, core: 0.433, stateful: 0.219, multi: 0.133, chain: 0.325 },
-  { system: "state_concat_only", overall: 0.203, core: 0.100, stateful: 0.124, multi: 0.147, chain: 0.517 },
-  { system: "bm25", overall: 0.156, core: 0.350, stateful: 0.086, multi: 0.080, chain: 0.179 },
+type ArchiveRow = {
+  system: string;
+  supported: string;
+  controls: string;
+  total: string;
+  isOurs?: boolean;
+};
+
+type LocomoRow = {
+  system: string;
+  mode: string;
+  correct: string;
+  accuracy: string;
+  medianTokens: string;
+  isOurs?: boolean;
+};
+
+const SILENCE_ROWS: SilenceRow[] = [
+  { system: "Pulse 0.8.3", recall: "70 / 100", fabricated: "0 / 100", leakage: "0 / 100", isOurs: true },
+  { system: "mem0-oss 2.0.12", recall: "70 / 100", fabricated: "4 / 100", leakage: "100 / 100" },
+  { system: "MemPalace 3.8.0", recall: "66 / 100", fabricated: "4 / 100", leakage: "100 / 100" },
 ];
 
-// Adapterized memory-system sanity checks (paper Table 3), same n=100 corpus.
-// Rows not marked Cohere use OpenAI text-embedding-3-small (OpenAI Memory:
-// 3-large). Pulse v3 (TE3-small) is the backbone-matched comparator: NOT the
-// overall adapter winner — it trails claude-mem / LangMem / LlamaIndex on
-// overall, and leads the cohort on stateful.
-const MEMORY_SYSTEMS: Row[] = [
-  { system: "Pulse v3 (Cohere embed-v4.0)", overall: 0.416, core: 0.517, stateful: 0.419, multi: 0.333, chain: 0.412, isOurs: true },
-  { system: "claude-mem", overall: 0.400, core: 0.600, stateful: 0.305, multi: 0.333, chain: 0.450 },
-  { system: "LangMem", overall: 0.397, core: 0.617, stateful: 0.352, multi: 0.253, chain: 0.433 },
-  { system: "LlamaIndex Memory", overall: 0.397, core: 0.617, stateful: 0.352, multi: 0.253, chain: 0.433 },
-  { system: "Pulse v3 (TE3-small, backbone-matched)", overall: 0.375, core: 0.467, stateful: 0.390, multi: 0.280, chain: 0.375, isOurs: true },
-  { system: "Mem0", overall: 0.347, core: 0.567, stateful: 0.257, multi: 0.280, chain: 0.371 },
-  { system: "OpenAI Memory (TE3-large)", overall: 0.307, core: 0.550, stateful: 0.257, multi: 0.107, chain: 0.404 },
-  { system: "Graphiti (Zep)", overall: 0.120, core: 0.433, stateful: 0.038, multi: 0.040, chain: 0.050 },
+const ARCHIVE_ROWS: ArchiveRow[] = [
+  { system: "Pulse 0.8.3", supported: "18.5 / 40", controls: "15 / 20", total: "33.5 / 60 (55.83%)", isOurs: true },
+  { system: "Zep Graphiti 0.29.3", supported: "14 / 40", controls: "16 / 20", total: "30.0 / 60 (50.00%)" },
+  { system: "mem0 hosted 2.0.12", supported: "6 / 40", controls: "16 / 20", total: "22.0 / 60 (36.67%)" },
 ];
 
-function fmt(n: number) {
-  return n.toFixed(3);
-}
-
-// holo highlight is applied per column, and only on columns where our row
-// actually leads the table — never on overall in the primary suite, where
-// cosine leads. The visual layer must agree with the prose.
-function BenchTable({ rows, holoCols }: { rows: Row[]; holoCols: Array<"overall" | "stateful" | "multi"> }) {
-  const holo = (row: Row, col: "overall" | "stateful" | "multi", base: string) =>
-    row.isOurs && holoCols.includes(col) ? "num holo" : base;
-  return (
-    <div className="bench-table-wrap">
-      <table className="bench-table">
-        <thead>
-          <tr>
-            <th>system</th>
-            <th>overall R@3</th>
-            <th>core</th>
-            <th>stateful</th>
-            <th>multi-signal</th>
-            <th>chain</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={row.system} className={row.isOurs ? "ours" : ""}>
-              <td className="sys">{row.system}</td>
-              <td className={holo(row, "overall", "num")}>{fmt(row.overall)}</td>
-              <td className="num dim">{fmt(row.core)}</td>
-              <td className={holo(row, "stateful", "num dim")}>{fmt(row.stateful)}</td>
-              <td className={holo(row, "multi", "num dim")}>{fmt(row.multi)}</td>
-              <td className="num faint">{fmt(row.chain)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
+const LOCOMO_ROWS: LocomoRow[] = [
+  { system: "mem0-oss 2.0.12", mode: "equal-model (LLM write)", correct: "1,231 / 1,535", accuracy: "80.20%", medianTokens: "126" },
+  { system: "Pulse 0.8.2 candidate", mode: "equal-model extraction (dev)", correct: "1,230 / 1,535", accuracy: "80.13%", medianTokens: "120", isOurs: true },
+  { system: "Pulse 0.8.3", mode: "raw-turn (zero LLM write)", correct: "1,203 / 1,535", accuracy: "78.37%", medianTokens: "241", isOurs: true },
+  { system: "MemPalace 3.8.0", mode: "native retrieval", correct: "881 / 1,535", accuracy: "57.39%", medianTokens: "600" },
+  { system: "Zep Graphiti 0.29.3", mode: "equal-model", correct: "522 / 1,535", accuracy: "34.01%", medianTokens: "62" },
+  { system: "mem0-oss 2.0.12", mode: "native (qwen2.5)", correct: "519 / 1,535", accuracy: "33.81%", medianTokens: "71" },
+  { system: "claude-mem 13.15.0", mode: "native", correct: "513 / 1,535", accuracy: "33.42%", medianTokens: "236" },
+];
 
 export default function BenchPage() {
-  const pulseStateful = 0.419;
   return (
     <>
       <ClientBg
@@ -109,8 +75,7 @@ export default function BenchPage() {
 
       <SiteHeader variant="flow" />
 
-      <main className="page">
-
+      <main className="page editorial-page">
         <Crumbs
           trail={[
             { label: "zbs.gg", href: "/" },
@@ -120,102 +85,195 @@ export default function BenchPage() {
 
         <section className="hero" id="hero">
           <h1 className="hero-line">
-            <ScrambleText text="empathic memory bench v3" />
+            <ScrambleText text="pulse memory benchmarks" />
           </h1>
           <p className="hero-sub">
             <span className="dim">
-              recall@3 · n=100 probe suite · 60 events · cosine leads overall
-              (0.420 vs 0.416) · Pulse v3 leads the stateful axis (0.419 vs
-              cosine_state 0.314) · we say both plainly ·{" "}
-              <Link href="/app" className="zbs-inline-accent">
-                Test stateful ranking in /app →
-              </Link>
+              August 2026 receipts for Pulse 0.8.x: 0 / 100 unrelated memory leakage on
+              selective silence, 55.83% on a real multilingual archive, and 78.37% raw-turn
+              (80.13% equal-model candidate) on LoCoMo.{" "}
+              <a
+                href="https://github.com/zbs-gg/pulse-bench"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="zbs-inline-accent"
+                style={{ whiteSpace: "nowrap" }}
+              >
+                Verified JSON receipts →
+              </a>
             </span>
           </p>
         </section>
 
         <section className="evidence">
-          <h2 className="section-label">
-            <ScrambleText text="// primary suite — retrieval baselines" />
+          <h2 className="section-label" id="silence-caption">
+            <ScrambleText text="// selective silence holdout (100 scenarios)" />
           </h2>
-          <BenchTable rows={PRIMARY} holoCols={["stateful", "multi"]} />
-
-          <h2 className="section-label" style={{ marginTop: "3rem" }}>
-            <ScrambleText text="// memory-system adapters, same corpus" />
-          </h2>
-          <BenchTable rows={MEMORY_SYSTEMS} holoCols={["stateful"]} />
-
-          <h2 className="section-label" style={{ marginTop: "3rem" }}>
-            <ScrambleText text="// stateful axis — delta vs pulse v3" />
-          </h2>
-          <ul className="ev-rows">
-            {[...PRIMARY.filter((r) => !r.isOurs), ...MEMORY_SYSTEMS.filter((r) => !r.isOurs)].map((row) => {
-              const delta = pulseStateful - row.stateful;
-              const rel = row.stateful > 0 ? Math.round((pulseStateful / row.stateful - 1) * 100) : 0;
-              return (
-                <li key={row.system}>
-                  <span className="ev-key">{row.system}</span>
-                  <span className="ev-val">
-                    +<span className="holo">{delta.toFixed(3)}</span> stateful R@3 · <span className="holo">+{rel}%</span> relative
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
+          <div
+            className="bench-table-wrap"
+            tabIndex={0}
+            role="region"
+            aria-labelledby="silence-caption"
+          >
+            <table className="bench-table">
+              <thead>
+                <tr>
+                  <th scope="col">system</th>
+                  <th scope="col">supported correct</th>
+                  <th scope="col">fabricated</th>
+                  <th scope="col">unrelated memory leaked</th>
+                </tr>
+              </thead>
+              <tbody>
+                {SILENCE_ROWS.map((row) => (
+                  <tr key={row.system} className={row.isOurs ? "ours" : ""}>
+                    <th scope="row" className="sys">{row.system}</th>
+                    <td className="num">{row.recall}</td>
+                    <td className={row.isOurs ? "num holo" : "num dim"}>{row.fabricated}</td>
+                    <td className={row.isOurs ? "num holo" : "num dim"}>{row.leakage}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           <p className="ev-note">
-            the stateful axis is the paper&apos;s supported claim: same query,
-            different user state, different ideal episode. on overall R@3
-            Pulse v3 does <em>not</em> lead — cosine does (+0.004), and cosine
-            also leads core and chain. backbone-matched Pulse (TE3-small) is
-            not the overall adapter winner either — claude-mem, LangMem and
-            LlamaIndex are ahead on overall. what survives every cut is the
-            stateful lead.
+            Accuracy ties mem0 at 70 / 100. The difference is silence: on unrelated
+            prompts, mem0 and MemPalace returned personal memory 100 times out of 100;
+            Pulse returned zero. Zep Graphiti did not finish this run, so we left its
+            row out. This holdout ran once per system; future checks need a fresh
+            scenario set.
+          </p>
+
+          <h2 className="section-label" id="archive-caption" style={{ marginTop: "3rem" }}>
+            <ScrambleText text="// real multilingual archive (40 supported + 20 controls)" />
+          </h2>
+          <div
+            className="bench-table-wrap"
+            tabIndex={0}
+            role="region"
+            aria-labelledby="archive-caption"
+          >
+            <table className="bench-table">
+              <thead>
+                <tr>
+                  <th scope="col">system</th>
+                  <th scope="col">supported (of 40)</th>
+                  <th scope="col">controls (of 20)</th>
+                  <th scope="col">total (of 60)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {ARCHIVE_ROWS.map((row) => (
+                  <tr key={row.system} className={row.isOurs ? "ours" : ""}>
+                    <th scope="row" className="sys">{row.system}</th>
+                    <td className={row.isOurs ? "num holo" : "num dim"}>{row.supported}</td>
+                    <td className="num dim">{row.controls}</td>
+                    <td className={row.isOurs ? "num holo" : "num"}>{row.total}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="ev-note">
+            Atomic rescore over 71 sub-parts (partial credit 0.5 for compound questions),
+            same judge (gpt-5.6-sol/max). We excluded MemPalace after our 2026-09-01
+            audit caught a setup mistake: our run fed a Russian archive through its
+            English-only default all-MiniLM-L6-v2 embedder while Pulse and Zep ran
+            multilingual bge-m3. We removed that row until we rerun it fairly. A
+            separate 300-question holdout stays sealed.
+          </p>
+
+          <h2 className="section-label" id="locomo-caption" style={{ marginTop: "3rem" }}>
+            <ScrambleText text="// public locomo (1,535 eligible questions)" />
+          </h2>
+          <div
+            className="bench-table-wrap"
+            tabIndex={0}
+            role="region"
+            aria-labelledby="locomo-caption"
+          >
+            <table className="bench-table">
+              <thead>
+                <tr>
+                  <th scope="col">system</th>
+                  <th scope="col">mode</th>
+                  <th scope="col">correct</th>
+                  <th scope="col">accuracy</th>
+                  <th scope="col">median tokens</th>
+                </tr>
+              </thead>
+              <tbody>
+                {LOCOMO_ROWS.map((row) => (
+                  <tr key={`${row.system}-${row.mode}`} className={row.isOurs ? "ours" : ""}>
+                    <th scope="row" className="sys">{row.system}</th>
+                    <td className="num dim">{row.mode}</td>
+                    <td className="num dim">{row.correct}</td>
+                    <td className={row.isOurs ? "num holo" : "num"}>{row.accuracy}</td>
+                    <td className="num faint">{row.medianTokens}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="ev-note">
+            Same 10 official conversations and gpt-5.4 (low) answerer/judge inside one
+            harness. The Pulse 0.8.2 candidate row (1,230 / 1,535, max 198 tokens, 70.8 ms
+            warm p95) is a development candidate run using write-time extraction; Pulse
+            0.8.3 raw-turn runs with zero write-time LLM calls. Synthetic LoCoMo rankings
+            do not predict real-archive recall: mem0 leads equal-model LoCoMo at 80.20%
+            and answers 6 / 40 supported questions on the real archive above.
           </p>
 
           <h2 className="section-label" style={{ marginTop: "3rem" }}>
-            <ScrambleText text="// method" />
+            <ScrambleText text="// receipts &amp; retired prototype" />
           </h2>
           <ul className="ev-rows">
             <li>
-              <span className="ev-key">Corpus</span>
-              <span className="ev-val">60 events + 100 probes (original 35 preserved byte-for-byte + 65 new, stratified), behavioural memory tests for AI companions. Four probe types: core, stateful, multi-signal, chain. All 60 events referenced in at least one ideal_top_3 / ideal_chain.</span>
-            </li>
-            <li>
-              <span className="ev-key">Metric</span>
-              <span className="ev-val">R@3 = |retrieved_top_3 ∩ ideal_top_3| / |ideal_top_3|. Chain probes scored as unordered membership against ideal_chain from saved top-5 retrievals.</span>
-            </li>
-            <li>
-              <span className="ev-key">Backbone</span>
-              <span className="ev-val">Primary suite: Cohere embed-v4.0 across all baseline rows — no backbone advantage for Pulse. Adapter table: OpenAI gpt-4o-mini + text-embedding-3-{"{small,large}"}, with a backbone-matched Pulse (TE3-small) row as the fair comparator.</span>
-            </li>
-            <li>
-              <span className="ev-key">Fine-tune ablation</span>
-              <span className="ev-val">An earlier n=35 bge-m3 fine-tune lift (+0.067 stateful) did not survive expansion: at n=100 the fine-tuned backbone is a negative absolute result (stateful 0.378 ± 0.072 across 3 seeds vs Cohere 0.419). What is preserved across backbones is the stateful lead over hybrid_state: +0.200 on Cohere, +0.226 on fine-tuned bge-m3. We report this as disclosed in the paper.</span>
-            </li>
-            <li>
-              <span className="ev-key">Scope</span>
-              <span className="ev-val">Single-user deployment regression suite derived from twelve months of real companion use. Not a cross-user benchmark; no claim of broad memory-system superiority. Adapter rows are protocol sanity checks, not native-system evaluations.</span>
-            </li>
-            <li>
-              <span className="ev-key">Reproduce</span>
+              <span className="ev-key">Aggregate receipts</span>
               <span className="ev-val">
-                <a href="https://github.com/zbs-gg/emo-bench" target="_blank" rel="noopener"><em>github.com/zbs-gg/emo-bench</em></a>.
-                {" "}Adapters in <code>external-evals/scripts/run_*_on_v3_bench.py</code>, raw retrievals in <code>external-evals/results/</code>. Paper source + PDF:{" "}
-                <a href="https://github.com/zbs-gg/pulse-paper" target="_blank" rel="noopener"><em>github.com/zbs-gg/pulse-paper</em></a>.
+                <a
+                  href="https://github.com/zbs-gg/pulse-bench"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <em>github.com/zbs-gg/pulse-bench</em>
+                </a>:{" "}
+                SHA-256 linked JSON summaries, zero personal text, runnable verifier
+                (<code>python3 scripts/verify.py</code>).
               </span>
             </li>
             <li>
-              <span className="ev-key">Snapshot</span>
-              <span className="ev-val">primary n=100 run 2026-05-16 (frozen JSON canonical) · adapter snapshot 2026-05-11 · graphiti-core 0.29.0 · mem0 2.0.0 · langmem 0.0.30 · llama-index 0.13 · openai-python 2.32.0 · live-endpoint drift check 2026-06-02 preserved central stateful values (0.419 / 0.314).</span>
+              <span className="ev-key">Engine repo</span>
+              <span className="ev-val">
+                <a
+                  href="https://github.com/zbs-gg/pulse"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <em>github.com/zbs-gg/pulse</em>
+                </a>:{" "}
+                Pulse Personal local-first Go daemon, SQLite store, BGE-M3 retrieval,
+                and MCP connector.{" "}
+                <Link href="/pulse" className="zbs-inline-accent">
+                  Read /pulse →
+                </Link>
+              </span>
             </li>
             <li>
-              <span className="ev-key">Pulse Factual Bench</span>
+              <span className="ev-key">Retired prototype</span>
               <span className="ev-val">
-                latest real-extraction run, 2026-06-25: 38 gold probes over 8 host-extracted docs. primary metric is judged answer accuracy
-                from the same extracted event texts: Pulse 21.1% vs real Mem0
-                23.7%, bootstrap delta -2.6pp (CI -7.9..0.0), no significant difference. abstention stayed close (7/8 vs 8/8). verbatim
-                recall@k is diagnostic only because extraction paraphrases the
-                source text.
+                The May–June 2026 Pulse v3 research preprint and probe suite are archived
+                and private. An August 2026 audit showed 30 of its 35 probes supplied
+                hidden state, biometrics, or graph links that shipped Pulse never receives.
+                We retired those numbers.
+              </span>
+            </li>
+            <li>
+              <span className="ev-key">Next architecture</span>
+              <span className="ev-val">
+                A separate local Rust/FTS5 daemon architecture is in active internal use
+                with tiered file indexing and epoch rotation. It has no public benchmark
+                claim yet and stays outside these tables until run under a frozen holdout.
               </span>
             </li>
           </ul>

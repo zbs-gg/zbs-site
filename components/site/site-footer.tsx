@@ -39,7 +39,7 @@ export function SiteFooter() {
               <Link href={SITE_META.routes.preview}>Install Pulse MCP</Link>
             </li>
             <li>
-              <Link href={SITE_META.routes.bench}>Emo.Bench v3</Link>
+              <Link href={SITE_META.routes.bench}>Memory Benchmarks</Link>
             </li>
             <li>
               <a
@@ -61,11 +61,11 @@ export function SiteFooter() {
             </li>
             <li>
               <a
-                href={SITE_META.routes.pulsePaperRepo}
+                href={SITE_META.routes.pulseBenchRepo}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Pulse Paper ↗
+                Benchmark Receipts ↗
               </a>
             </li>
           </ul>

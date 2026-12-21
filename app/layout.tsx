@@ -20,7 +20,7 @@ const instrumentSerif = Instrument_Serif({
 
 const TITLE = "ZBS GG | Local-First Memory and Tools for AI Agents";
 const DESCRIPTION =
-  "ZBS GG LLC builds local-first tools for AI agents: Pulse memory, ZBS Eye for macOS, ZBS Researcher, the ZBS Index catalog, and open Emo.Bench benchmarks.";
+  "ZBS GG LLC builds local-first tools for AI agents: Pulse memory, ZBS Eye for macOS, ZBS Researcher, the ZBS Index catalog, and Pulse memory benchmarks.";
 const TWITTER_DESCRIPTION =
   "Local-first memory, macOS capture, and agent harness tools by ZBS GG LLC. Try the live Pulse + Atlas sandbox at zbs.gg/app.";
 
